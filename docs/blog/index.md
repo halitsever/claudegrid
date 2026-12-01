@@ -42,7 +42,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Shortcuts, same-directory panes, broadcast input and AppleScript layouts.</p>
   </li>
   <li>
-    <a href="./tmux-cheat-sheet">tmux cheat sheet: keys and commands for tmux 3.6</a>
+    <a href="./tmux-cheat-sheet">tmux cheat sheet: keys and commands for tmux 3.8</a>
     <p>Every default key for sessions, windows, panes, layouts and copy mode.</p>
   </li>
   <li>

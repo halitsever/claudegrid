@@ -108,3 +108,62 @@ html:not(.dark) .dark-only {
   margin: 4px 0 0;
   color: var(--vp-c-text-2);
 }
+
+/** Print keeps only the article, in light colours, so the cheat sheet works on paper. */
+@media print {
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDocAside,
+  .aside,
+  .VPDocFooter,
+  .VPFooter,
+  .vp-doc .header-anchor,
+  .vp-doc [class*="language-"] > button.copy,
+  .vp-doc [class*="language-"] > span.lang {
+    display: none !important;
+  }
+  :root,
+  .dark {
+    --vp-c-bg: #fff;
+    --vp-c-bg-soft: #f4f4f5;
+    --vp-c-bg-alt: #f4f4f5;
+    --vp-c-text-1: #18181b;
+    --vp-c-text-2: #3f3f46;
+    --vp-c-text-3: #52525b;
+    --vp-c-divider: #d4d4d8;
+    --vp-code-block-bg: #f4f4f5;
+    --vp-code-bg: #f4f4f5;
+    --vp-c-brand-1: #18181b;
+    color-scheme: light;
+  }
+  .dark .vp-code span {
+    color: var(--shiki-light, inherit) !important;
+  }
+  .VPContent,
+  .VPDoc,
+  .VPDoc .container,
+  .VPDoc .content,
+  .VPDoc .content-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .vp-doc table {
+    display: table;
+    width: 100%;
+    font-size: 12px;
+  }
+  .vp-doc th,
+  .vp-doc td {
+    padding: 4px 10px;
+  }
+  .vp-doc tr,
+  .vp-doc div[class*="language-"] {
+    break-inside: avoid;
+  }
+  .vp-doc h2,
+  .vp-doc h3 {
+    break-after: avoid;
+  }
+}

@@ -1,7 +1,7 @@
 ---
-title: "tmux Cheat Sheet: Keys and Commands for tmux 3.6"
+title: "tmux Cheat Sheet: Keys and Commands for tmux 3.8"
 titleTemplate: false
-description: "A tmux cheat sheet checked against tmux 3.6: sessions, windows, panes, copy mode and layouts, with each default key binding and the command it runs."
+description: "A one-page tmux cheat sheet for tmux 3.8: sessions, windows, panes, copy mode and layouts, each default key with its command, plus a short ~/.tmux.conf."
 date: 2026-11-28
 faq:
   - q: "What is the tmux prefix key?"
@@ -10,33 +10,42 @@ faq:
     a: "Press Ctrl-b ? inside tmux, or run tmux list-keys from a shell. Ctrl-b / then a key shows what that one key does."
   - q: "How do I change the tmux prefix to Ctrl-a?"
     a: "Add set -g prefix C-a, unbind C-b and bind C-a send-prefix to ~/.tmux.conf, then reload it with tmux source-file ~/.tmux.conf."
+  - q: "Which tmux version do I have?"
+    a: "Run tmux -V. Keys marked 3.7 or 3.8 on this page need that version or newer; everything else is also in tmux 3.6."
 ---
 
-# Every tmux key and command you need, on one page
+# tmux cheat sheet: every default key and command on one page
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · updated 1 December 2026</p>
 
-Every default key below was read from a fresh tmux 3.6 server started with `tmux -f /dev/null`, so no config file changed it, and checked against the tmux 3.6 manual page. In the tables, `Ctrl-b x` means press `Ctrl-b`, let go, then press `x`.
+The prefix is `Ctrl-b`. In the tables, `Ctrl-b x` means press `Ctrl-b`, let go, then press `x`. Every default key here comes from the bindings in the tmux 3.8 source and the tmux 3.8 manual page. Keys without a version note were also confirmed on a clean tmux 3.6 server started with `tmux -f /dev/null`, so no config file changed them. Keys marked 3.7 or 3.8 are missing from older versions. `tmux -V` prints yours.
 
-## Start, attach and leave
+The page is laid out for printing too: the browser's Print command leaves out the site navigation and prints the tables in light colours, without splitting a row across pages.
 
-These run from a normal shell, outside tmux.
+## Sessions from the shell
+
+These run from a normal shell. Inside tmux, the same commands work from a shell in any pane.
 
 | Command | What it does |
 | --- | --- |
 | `tmux` | start a new session |
 | `tmux new -s work` | start a session called `work` |
+| `tmux new -d -s work` | start `work` in the background, without attaching |
 | `tmux new -A -s work` | attach to `work`, or create it if it does not exist |
 | `tmux ls` | list sessions |
 | `tmux attach` | attach to the most recently used session |
 | `tmux attach -t work` | attach to `work` |
 | `tmux attach -d -t work` | attach and detach every other client |
+| `tmux rename-session -t work api` | rename `work` to `api` |
+| `tmux switch-client -t api` | from inside tmux, move this client to `api` |
 | `tmux kill-session -t work` | end the session `work` |
+| `tmux kill-session -a -t work` | end every session except `work` |
 | `tmux kill-server` | end every session |
+| `tmux -V` | print the tmux version |
 
-`attach`, `new` and `ls` are aliases for `attach-session`, `new-session` and `list-sessions`. [tmux detach](/blog/tmux-detach) and [tmux kill session](/blog/tmux-kill-session) go through the details.
+`new`, `attach`, `ls` and `rename` are aliases for `new-session`, `attach-session`, `list-sessions` and `rename-session`. [tmux detach](/blog/tmux-detach) and [tmux kill session](/blog/tmux-kill-session) go through the details.
 
-## Sessions
+## Session keys
 
 | Key | Command | What it does |
 | --- | --- | --- |
@@ -47,6 +56,7 @@ These run from a normal shell, outside tmux.
 | `Ctrl-b )` | `switch-client -n` | next session |
 | `Ctrl-b L` | `switch-client -l` | last session used |
 | `Ctrl-b D` | `choose-client -Z` | pick a client to detach |
+| `Ctrl-b Shift-Tab` | `switch-mode -s` | find a session by typing part of its name (3.8) |
 
 ## Windows
 
@@ -60,11 +70,12 @@ These run from a normal shell, outside tmux.
 | `Ctrl-b 0` to `9` | `select-window` | window by number |
 | `Ctrl-b '` | `select-window` | prompt for a window index |
 | `Ctrl-b w` | `choose-tree -Zw` | pick a window from a tree of all sessions |
+| `Ctrl-b Tab` | `switch-mode -w` | find a window by typing part of its name (3.8) |
 | `Ctrl-b f` | `find-window` | search windows by name or content |
 | `Ctrl-b .` | `move-window` | move the window to another index |
 | `Ctrl-b &` | `kill-window` | close the window, after a y/n prompt |
 
-Windows are numbered from 0. [Renaming windows](/blog/tmux-rename-window) covers names that keep changing by themselves.
+Windows are numbered from 0. From a shell the same commands take a target: `tmux new-window -n logs`, `tmux rename-window -t 2 build`, `tmux kill-window -t 2`. [Renaming windows](/blog/tmux-rename-window) covers names that keep changing by themselves.
 
 ## Panes
 
@@ -78,13 +89,26 @@ Windows are numbered from 0. [Renaming windows](/blog/tmux-rename-window) covers
 | `Ctrl-b q` | `display-panes` | show pane numbers, press one to jump |
 | `Ctrl-b z` | `resize-pane -Z` | zoom the pane to the full window and back |
 | `Ctrl-b {` / `}` | `swap-pane -U` / `-D` | swap with the previous or next pane |
+| `Ctrl-b Ctrl-o` | `rotate-window` | rotate every pane in the window |
 | `Ctrl-b !` | `break-pane` | move the pane into a window of its own |
 | `Ctrl-b Ctrl-arrow` | `resize-pane` | resize by one cell |
 | `Ctrl-b Alt-arrow` | `resize-pane ... 5` | resize by five cells |
 | `Ctrl-b x` | `kill-pane` | close the pane, after a y/n prompt |
-| `Ctrl-b m` | `select-pane -m` | mark the pane |
+| `Ctrl-b m` / `M` | `select-pane -m` / `-M` | mark the pane, clear the mark |
+| `Ctrl-b T` | `select-pane -T` | set the pane title (3.8) |
 
-The resize keys are bound with `-r`, so after the first one you can press the arrow again without the prefix, for as long as `repeat-time` allows. [tmux split panes](/blog/tmux-split-panes) shows the same splits as commands, with sizes in percent.
+The arrow and resize keys are bound with `-r`, so after the first one you can press the arrow again without the prefix, for as long as `repeat-time` allows. From a shell: `tmux split-window -h -l 30%`, `tmux select-pane -t 1`, `tmux kill-pane -t 1`. [tmux split panes](/blog/tmux-split-panes) shows more splits as commands, with sizes in percent.
+
+### Floating panes (tmux 3.7 and 3.8)
+
+Floating panes sit above the normal layout and can be moved and resized.
+
+| Key | What it does |
+| --- | --- |
+| `Ctrl-b *` | open a new floating pane (3.7) |
+| `Ctrl-b @` | turn the pane from tiled to floating, or back (3.8) |
+| `Ctrl-b g` then `1` to `4` | move a floating pane to a corner (3.8) |
+| `Ctrl-b g` then an arrow | move a floating pane to that edge (3.8) |
 
 ## Layouts
 
@@ -96,6 +120,8 @@ The resize keys are bound with `-r`, so after the first one you can press the ar
 | `Ctrl-b Alt-3` | `main-horizontal`: one big pane on top |
 | `Ctrl-b Alt-4` | `main-vertical`: one big pane on the left |
 | `Ctrl-b Alt-5` | `tiled`: as even a grid as possible |
+| `Ctrl-b Alt-6` | `main-horizontal-mirrored`: one big pane at the bottom |
+| `Ctrl-b Alt-7` | `main-vertical-mirrored`: one big pane on the right |
 | `Ctrl-b E` | spread panes out evenly (`select-layout -E`) |
 
 ## Copy mode and scrolling
@@ -107,46 +133,68 @@ The resize keys are bound with `-r`, so after the first one you can press the ar
 | `Ctrl-b ]` | paste the most recent buffer |
 | `Ctrl-b =` | pick a buffer to paste from a list |
 | `Ctrl-b #` | list buffers |
+| `Ctrl-b -` | delete the most recent buffer |
 
 Inside copy mode the keys depend on `mode-keys`. The default is `emacs`, unless your `EDITOR` or `VISUAL` contains `vi`, in which case tmux picks vi keys.
 
 | Action | emacs keys (default) | vi keys |
 | --- | --- | --- |
 | page up / down | `PageUp` / `PageDown` | `Ctrl-b` / `Ctrl-f` |
-| half page up / down | | `Ctrl-u` / `Ctrl-d` |
+| half page up / down | `Alt-Up` / `Alt-Down` | `Ctrl-u` / `Ctrl-d` |
 | top / bottom of history | `Alt-<` / `Alt->` | `g` / `G` |
 | search up / down | `Ctrl-r` / `Ctrl-s` | `?` / `/` |
 | next match | `n` | `n` |
 | start a selection | `Ctrl-Space` | `Space` |
+| rectangle selection | `R` | `v` |
 | copy the selection | `Alt-w` or `Ctrl-w` | `Enter` |
 | leave copy mode | `q` or `Escape` | `q` |
 
 [Scrolling up in tmux](/blog/tmux-scroll-up) explains mouse scrolling and the history limit.
 
-## Commands and help
+## Misc: prompt, help and other keys
 
 | Key | What it does |
 | --- | --- |
 | `Ctrl-b :` | open the tmux command prompt |
 | `Ctrl-b ?` | list every key binding |
 | `Ctrl-b /` | ask what one key does |
+| `Ctrl-b C` | browse and change options (`customize-mode`) |
 | `Ctrl-b t` | show a clock |
 | `Ctrl-b i` | show information about the window |
 | `Ctrl-b ~` | show tmux's recent messages |
 | `Ctrl-b r` | redraw the client |
+| `Ctrl-b Ctrl-b` | send `Ctrl-b` to the program in the pane, for example a tmux inside SSH |
 | `Ctrl-b Ctrl-z` | suspend the tmux client |
 
-Anything you can type at `Ctrl-b :` also works as `tmux <command>` from a shell inside the session, and as a line in `~/.tmux.conf`. [The tmux config file](/blog/tmux-config) has a short starting config and the reload command. tmux has no default key for reloading the config: `Ctrl-b r` redraws the screen.
+Anything you can type at `Ctrl-b :` also works as `tmux <command>` from a shell inside the session, and as a line in `~/.tmux.conf`. `tmux list-keys` prints every binding, and `tmux list-commands` every command.
 
-## Five settings people change first
+## A short ~/.tmux.conf
 
 ```sh
 set -g mouse on                 # click panes, drag borders, scroll with the wheel
 set -g history-limit 50000      # scrollback lines per pane (default 2000)
 set -g base-index 1             # number windows from 1
+setw -g pane-base-index 1       # and panes from 1
 setw -g mode-keys vi            # vi keys in copy mode
 set -g renumber-windows on      # close gaps when a window is closed
+
+# Ctrl-b r reloads this file
+bind r source-file ~/.tmux.conf \; display "config reloaded"
+
+# Ctrl-b | and Ctrl-b - split in the current directory
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
 ```
+
+The last three bindings replace the default `Ctrl-b r` (redraw) and `Ctrl-b -` (delete buffer). Load the file once with `tmux source-file ~/.tmux.conf`; after that `Ctrl-b r` does it. To use `Ctrl-a` as the prefix, the way GNU screen does, add:
+
+```sh
+set -g prefix C-a
+unbind C-b
+bind C-a send-prefix            # Ctrl-a Ctrl-a sends Ctrl-a to the program
+```
+
+[The tmux config file](/blog/tmux-config) covers where tmux looks for it and more settings.
 
 ## A grid of Claude Code panes
 
