@@ -30,7 +30,7 @@
     "url": "git+https://github.com/halitsever/claudegrid.git"
   },
   "license": "MIT",
-  "author": "Halit Sever",
+  "author": "Halit Sever (https://www.halit.org)",
   "type": "module",
   "bin": {
     "claudegrid": "dist/cli.js"
