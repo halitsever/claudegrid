@@ -41,7 +41,9 @@ The naming trips people up. tmux's manual calls `-h` "a horizontal split": the p
 | `Ctrl-b !` | move the pane into its own window |
 | `Ctrl-b x` | close the pane, after a y/n prompt |
 
-With `set -g mouse on` in `~/.tmux.conf`, you can also click a pane to select it and drag a border to resize.
+You can try the split and move keys in the [practice box on the cheat sheet](/blog/tmux-cheat-sheet#try-the-keys-here).
+
+With the mouse on, which is the default since tmux 3.8 and needs `set -g mouse on` in `~/.tmux.conf` before that, you can also click a pane to select it and drag a border to resize.
 
 ## split-window from the command line
 

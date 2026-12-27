@@ -1,24 +1,36 @@
 ---
-title: "tmux Scroll Up: Copy Mode, Mouse and History"
+title: "How to Scroll Up in tmux: Keys, Mouse and Exit"
 titleTemplate: false
-description: "Scroll up in tmux with Ctrl-b [ or Ctrl-b PageUp, turn on mouse wheel scrolling, search the scrollback, leave copy mode and keep more history lines."
+description: "Scroll up in tmux with Ctrl-b PageUp, or with the mouse wheel, which is on by default since tmux 3.8. Try it in the page, then press q to leave."
 date: 2026-11-28
 faq:
   - q: "How do I scroll up in tmux?"
     a: "Press Ctrl-b then PageUp, or Ctrl-b [ to enter copy mode and then use PageUp and the arrow keys. Press q to leave copy mode."
   - q: "Why does my mouse wheel not scroll in tmux?"
-    a: "Mouse support is off by default. Add set -g mouse on to ~/.tmux.conf and reload it. The wheel then enters copy mode and scrolls."
+    a: "Before tmux 3.8 the mouse is off by default. Add set -g mouse on to ~/.tmux.conf and reload it. In 3.8 and newer it is on unless your config turns it off. Check with tmux show -g mouse."
   - q: "How do I exit scroll mode in tmux?"
     a: "Press q. In the default emacs key mode Escape works too. Scrolling all the way back to the bottom with the mouse also leaves copy mode when it was entered by the wheel."
   - q: "Why can I not scroll back very far in tmux?"
     a: "tmux keeps 2000 lines per pane by default. Raise history-limit in ~/.tmux.conf. The new limit applies to new windows and panes only."
 ---
 
-# How to scroll up in tmux, with keys or the mouse
+# Scroll up in tmux, with keys or the mouse
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · updated 28 December 2026</p>
 
-Inside tmux, your terminal's own scrollbar shows tmux's screen, not the program's history, so scrolling has to go through tmux. It keeps a history for every pane, and you read it in copy mode. Everything below was tested on tmux 3.6 with no config file.
+Press `Ctrl-b`, let go, then press `PageUp`. Keep pressing `PageUp` to go further back and `q` to return. On a Mac laptop, `PageUp` is `Fn` and the up arrow. If your terminal scrolls its own window instead, press `Ctrl-b [` and use the arrow keys. In tmux 3.8 or newer the mouse wheel works too.
+
+## Try it here
+
+Click the box, then scroll with the keys or the wheel. The buttons do the same.
+
+<TmuxPractice scroll />
+
+It runs in your browser. We compared its scrolling with a real tmux 3.8a on random keys.
+
+## Why the scrollbar doesn't work
+
+Inside tmux, your terminal's own scrollbar shows tmux's screen, not the program's history, so scrolling has to go through tmux. It keeps a history for every pane, and you read it in copy mode. Everything below was tested with no config file, on tmux 3.6 and, for the keys and the mouse, on 3.8a.
 
 ## The keys
 
@@ -40,7 +52,9 @@ tmux copy-mode -u
 
 ## Scrolling with the mouse wheel
 
-Mouse support is off by default. Turn it on in `~/.tmux.conf`:
+The mouse is on by default since tmux 3.8, released in September 2026. In older versions it is off. `tmux -V` prints your version and `tmux show -g mouse` tells you whether it is on.
+
+To turn it on in an older version, add this to `~/.tmux.conf`:
 
 ```sh
 set -g mouse on
