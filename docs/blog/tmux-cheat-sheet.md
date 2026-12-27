@@ -1,7 +1,7 @@
 ---
-title: "tmux Cheat Sheet: Keys and Commands for tmux 3.8"
+title: "tmux Cheat Sheet: Every Key, With a Box to Practise In"
 titleTemplate: false
-description: "A one-page tmux cheat sheet for tmux 3.8: sessions, windows, panes, copy mode and layouts, each default key with its command, plus a short ~/.tmux.conf."
+description: "tmux cheat sheet for tmux 3.8: every default key and command for sessions, windows, panes and copy mode, and a tmux in the page to try them in."
 date: 2026-11-28
 faq:
   - q: "What is the tmux prefix key?"
@@ -16,9 +16,17 @@ faq:
 
 # tmux cheat sheet: every default key and command on one page
 
-<p class="post-meta">Halit Sever · 28 November 2026 · updated 1 December 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · updated 28 December 2026</p>
 
 The prefix is `Ctrl-b`. In the tables, `Ctrl-b x` means press `Ctrl-b`, let go, then press `x`. Every default key here comes from the bindings in the tmux 3.8 source and the tmux 3.8 manual page. Keys without a version note were also confirmed on a clean tmux 3.6 server started with `tmux -f /dev/null`, so no config file changed them. Keys marked 3.7 or 3.8 are missing from older versions. `tmux -V` prints yours.
+
+## Try the keys here
+
+This box behaves like a tmux session with one shell in it. Click it, press `Ctrl-b`, let go, then press a key from the tables below. On a phone, use the buttons.
+
+<TmuxPractice />
+
+It runs in your browser and starts nothing on your computer. We compared its panes and windows with a real tmux 3.8a on thousands of random key presses. Only the keys for panes, windows, copy mode and detaching work in it.
 
 The page is laid out for printing too: the browser's Print command leaves out the site navigation and prints the tables in light colours, without splitting a row across pages.
 
@@ -171,7 +179,7 @@ Anything you can type at `Ctrl-b :` also works as `tmux <command>` from a shell 
 ## A short ~/.tmux.conf
 
 ```sh
-set -g mouse on                 # click panes, drag borders, scroll with the wheel
+set -g mouse on                 # already on in tmux 3.8, needed in older versions
 set -g history-limit 50000      # scrollback lines per pane (default 2000)
 set -g base-index 1             # number windows from 1
 setw -g pane-base-index 1       # and panes from 1

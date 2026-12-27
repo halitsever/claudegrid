@@ -43,7 +43,7 @@ or simply edit `~/.tmux.conf`. Pick one, not both, so you always know which one 
 ## A starting config
 
 ```sh
-# Mouse: click panes, drag borders, scroll with the wheel
+# Mouse: click panes, drag borders, scroll with the wheel (on by default since 3.8)
 set -g mouse on
 
 # More scrollback per pane (default 2000 lines)

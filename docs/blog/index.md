@@ -43,11 +43,11 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
   </li>
   <li>
     <a href="./tmux-cheat-sheet">tmux cheat sheet: keys and commands for tmux 3.8</a>
-    <p>Every default key for sessions, windows, panes, layouts and copy mode.</p>
+    <p>Every default key, and a tmux in the page to practise them in.</p>
   </li>
   <li>
     <a href="./tmux-scroll-up">tmux scroll up: copy mode, mouse and history</a>
-    <p>PageUp, mouse wheel scrolling, searching back and a bigger history limit.</p>
+    <p>Try it in the page: PageUp, the mouse wheel, searching back and a bigger history limit.</p>
   </li>
   <li>
     <a href="./tmux-kill-session">tmux kill session: one, all others or every session</a>
