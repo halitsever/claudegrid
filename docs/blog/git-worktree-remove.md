@@ -1,8 +1,9 @@
 ---
-title: "git worktree remove, prune and Cleanup"
+title: "Git Worktree Remove: Get the Exact Commands"
 titleTemplate: false
-description: "Remove git worktrees safely: git worktree remove, --force for dirty or locked ones, prune for folders deleted by hand, and deleting the leftover branch."
+description: "Paste git worktree list, tick what should go and copy the commands that unlock, remove and prune. Git keeps uncommitted changes and unmerged branches."
 date: 2026-11-28
+updated: 2026-12-28
 faq:
   - q: "How do I delete a git worktree?"
     a: "Run git worktree remove <path>. It works for clean worktrees. If the folder has modified or untracked files, git refuses unless you add --force."
@@ -14,11 +15,17 @@ faq:
     a: "If git says the branch is used by a worktree, the worktree still exists. Remove the worktree first. If git says the branch is not fully merged, it has commits you would lose; use git branch -D only if you mean it."
 ---
 
-# Removing git worktrees and cleaning up their branches
+# git worktree remove, with the exact commands for yours
 
 <p class="post-meta">Halit Sever · 28 November 2026</p>
 
-Worktrees are cheap to create, so they pile up. Removing one properly takes two steps: remove the worktree, then decide what to do with its branch. This post walks through both, plus `prune` for worktrees whose folders you already deleted. Every error message below comes from running the commands with git 2.53.
+To delete a git worktree, run `git worktree remove` with its folder. The branch stays, so that is a second step. Paste your list and tick what should go:
+
+<WorktreeCleaner />
+
+The text stays in your browser. None of these commands uses `--force`, so git stops when a folder has changes you didn't commit, and it keeps a branch that isn't merged. One thing git does not warn about: ignored files, such as `.env`, go with the folder. Copy them out first. We ran them on 36 test repositories, also with spaces and quotes in the folder names.
+
+The rest of this post explains each step. The error messages come from git 2.53.
 
 ## Remove a clean worktree
 
@@ -74,7 +81,7 @@ Two errors you may meet:
 error: cannot delete branch 'topic' used by worktree at '/home/me/code/w2'
 ```
 
-The worktree still exists; remove it first.
+The worktree still exists. Remove it first, then delete the branch. If you already deleted the folder by hand, run `git worktree prune` first, because git still counts the branch as used.
 
 ```txt
 error: the branch 'topic2' is not fully merged

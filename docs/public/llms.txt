@@ -25,7 +25,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [tmux split panes](https://projects.halit.org/claudegrid/blog/tmux-split-panes): split keys, split-window sizes, layouts and grids
 - [git worktree add](https://projects.halit.org/claudegrid/blog/git-worktree-add): new, existing and remote branches, detached HEAD
 - [What is a git worktree?](https://projects.halit.org/claudegrid/blog/what-is-a-git-worktree): main and linked worktrees and what they share
-- [git worktree remove and prune](https://projects.halit.org/claudegrid/blog/git-worktree-remove): removing dirty and locked worktrees, pruning, branch cleanup
+- [git worktree remove and prune](https://projects.halit.org/claudegrid/blog/git-worktree-remove): paste git worktree list and get the commands that remove the chosen worktrees and merged branches
 - [xterm-kitty unknown terminal type](https://projects.halit.org/claudegrid/blog/xterm-kitty-unknown-terminal-type): kitty terminfo over SSH
 - [Git worktree vs clone vs branch](https://projects.halit.org/claudegrid/blog/git-worktree-vs-clone): disk use, shared state, when to clone
 - [iTerm2 split panes](https://projects.halit.org/claudegrid/blog/iterm2-split-pane): shortcuts and AppleScript layouts
