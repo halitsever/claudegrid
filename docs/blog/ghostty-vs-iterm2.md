@@ -112,7 +112,7 @@ In older versions, copy it once by hand:
 infocmp -x xterm-ghostty | ssh user@example.com -- tic -x -
 ```
 
-kitty has the same problem, and [the post about it](/blog/xterm-kitty-unknown-terminal-type) explains what the entry is and what to do without write access.
+For sudo, servers you can't change and the other wordings of this error, see [how to fix xterm-ghostty](/blog/xterm-ghostty-unknown-terminal-type).
 
 ## Running several Claude Code agents
 

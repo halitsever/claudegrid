@@ -42,6 +42,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Disk use, shared state, and when a second clone is still the better choice.</p>
   </li>
   <li>
+    <a href="./xterm-ghostty-unknown-terminal-type">Fix "'xterm-ghostty': unknown terminal type"</a>
+    <p>Pick where you see it and get the command, for SSH, sudo and servers you can't change.</p>
+  </li>
+  <li>
     <a href="./ghostty-vs-iterm2">Ghostty vs iTerm2: differences, keys and a theme converter</a>
     <p>What only one of them has, the keys both share, and your iTerm2 colors in Ghostty.</p>
   </li>
