@@ -1,11 +1,16 @@
 ---
-title: "tmux Detach: Leave a Session Running and Come Back"
+title: "tmux Detach: Keys and Commands, Also for Nested Sessions"
 titleTemplate: false
-description: "How to detach from tmux with Ctrl-b d, detach a session from outside, kick other clients off, and attach again later, including over SSH."
+description: "Press Ctrl-b, let go, then press d. Also for tmux inside tmux, throwing other screens out, detaching from outside, and coming back later."
 date: 2026-11-28
+updated: 2026-12-28
 faq:
   - q: "How do I detach from tmux?"
     a: "Press Ctrl-b, let go, then press d. The session keeps running in the background. You can also type tmux detach at a shell prompt inside tmux."
+  - q: "Why does Ctrl-d not detach?"
+    a: "Ctrl-d ends the shell, and with it the window. If that was the only window, the session is gone and tmux prints [exited]. To detach, press Ctrl-b first, let go, then press d without Ctrl."
+  - q: "How do I detach from tmux inside tmux?"
+    a: "Ctrl-b d leaves the outer session. For the inner one press Ctrl-b twice, then d."
   - q: "How do I get back into a detached tmux session?"
     a: "Run tmux attach to join the most recently used session, or tmux attach -t name for a specific one. tmux ls lists the sessions that are running."
   - q: "Does detaching from tmux stop my programs?"
@@ -16,19 +21,46 @@ faq:
 
 # How to detach from tmux and attach again later
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 28 December 2026</p>
 
-Detaching is the reason most people use tmux. You start a long job inside a tmux session, detach, close the terminal or the SSH connection, and the job keeps running. Later you attach again and find it exactly where it was. This post covers every way to detach and attach, checked against the tmux 3.6 manual page and its default key bindings.
+To detach from tmux, press **`Ctrl-b`, let go, then press `d`**. Your programs keep running, and `tmux attach` brings you back. If your case is a different one, pick it here:
+
+<DetachKeys />
+
+We tried all of this in tmux 3.8, the nested keys with three sessions inside each other.
 
 ## The key: Ctrl-b d
 
-Inside tmux, press `Ctrl-b`, release it, then press `d`. tmux prints something like:
+After `Ctrl-b d`, tmux prints something like:
 
 ```txt
 [detached (from session claude)]
 ```
 
 and you are back at the shell you started from. `Ctrl-b` is tmux's default prefix key, and `d` is bound to `detach-client`. If your `~/.tmux.conf` changes the prefix (`Ctrl-a` is a common choice), use that instead.
+
+## Ctrl-d is not detach
+
+The two are easy to mix up, and only one of them keeps your work:
+
+| You press | tmux prints | The session |
+| --- | --- | --- |
+| `Ctrl-b`, then `d` | `[detached (from session work)]` | keeps running |
+| `Ctrl-d` at the prompt | `[exited]` | is gone, if this was its only window |
+
+If nothing happens at all, you probably held `Ctrl` down while pressing `d`. Let go of everything in between.
+
+## tmux inside tmux
+
+You run tmux on your computer, connect to a server over SSH and attach to a tmux there. Now `Ctrl-b d` leaves the one on your computer, because it gets the key first. Pressing `Ctrl-b` twice passes one on to the server:
+
+| Keys | What you leave |
+| --- | --- |
+| `Ctrl-b` `d` | the outer session |
+| `Ctrl-b` `Ctrl-b` `d` | the one inside it |
+| `Ctrl-b` four times, then `d` | a third one inside that |
+
+If this happens to you every day, give the server another prefix, for example `Ctrl-a`.
 
 ## Detach with a command
 
