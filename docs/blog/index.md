@@ -15,7 +15,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
   </li>
   <li>
     <a href="./tmux-detach">tmux detach: leave a session running and come back</a>
-    <p>Ctrl-b d, detaching from outside, kicking other clients, and attaching again.</p>
+    <p>The keys for one tmux or for tmux inside tmux, detaching from outside, and attaching again.</p>
   </li>
   <li>
     <a href="./tmux-split-panes">tmux split panes: vertical, horizontal and grids</a>
@@ -40,6 +40,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
   <li>
     <a href="./git-worktree-vs-clone">Git worktree vs multiple clones vs branches</a>
     <p>Disk use, shared state, and when a second clone is still the better choice.</p>
+  </li>
+  <li>
+    <a href="./ghostty-vs-iterm2">Ghostty vs iTerm2: differences, keys and a theme converter</a>
+    <p>What only one of them has, the keys both share, and your iTerm2 colors in Ghostty.</p>
   </li>
   <li>
     <a href="./iterm2-split-pane">iTerm2 split panes and opening them from a script</a>

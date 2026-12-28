@@ -7,6 +7,7 @@ import TeamBuilder from "./components/TeamBuilder.vue";
 import SessionPicker from "./components/SessionPicker.vue";
 import WorktreeCleaner from "./components/WorktreeCleaner.vue";
 import DetachKeys from "./components/DetachKeys.vue";
+import ThemeConverter from "./components/ThemeConverter.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -20,5 +21,6 @@ export default {
     app.component("SessionPicker", SessionPicker);
     app.component("WorktreeCleaner", WorktreeCleaner);
     app.component("DetachKeys", DetachKeys);
+    app.component("ThemeConverter", ThemeConverter);
   },
 } satisfies Theme;
