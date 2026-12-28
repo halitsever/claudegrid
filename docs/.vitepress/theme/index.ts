@@ -4,6 +4,7 @@ import Landing from "./components/Landing.vue";
 import Faq from "./components/Faq.vue";
 import TmuxPractice from "./components/TmuxPractice.vue";
 import TeamBuilder from "./components/TeamBuilder.vue";
+import SessionPicker from "./components/SessionPicker.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -14,5 +15,6 @@ export default {
     app.component("Faq", Faq);
     app.component("TmuxPractice", TmuxPractice);
     app.component("TeamBuilder", TeamBuilder);
+    app.component("SessionPicker", SessionPicker);
   },
 } satisfies Theme;

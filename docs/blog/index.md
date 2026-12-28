@@ -54,7 +54,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Try it in the page: PageUp, the mouse wheel, searching back and a bigger history limit.</p>
   </li>
   <li>
-    <a href="./tmux-kill-session">tmux kill session: one, all others or every session</a>
+    <a href="./tmux-kill-session">tmux kill session: pick sessions, copy the command</a>
     <p>kill-session, kill-server, windows and panes, and what happens to programs.</p>
   </li>
   <li>

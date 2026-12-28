@@ -1,22 +1,29 @@
 ---
-title: "tmux Kill Session: One, All Others or Every Session"
+title: "tmux Kill Session: Pick Sessions, Copy the Command"
 titleTemplate: false
-description: "End a tmux session with kill-session -t, kill every session but one, stop the whole server, close windows and panes, and what each one does to your programs."
+description: "Paste your tmux ls output, tick the sessions to end and copy the command. Kill one tmux session, all but one or all of them, and leave without killing."
 date: 2026-11-28
+updated: 2026-12-28
 faq:
   - q: "How do I kill a tmux session?"
     a: "Run tmux kill-session -t name from any shell. Inside tmux you can press Ctrl-b : and type kill-session. tmux ls shows the names."
   - q: "How do I kill all tmux sessions?"
     a: "tmux kill-server ends every session and the tmux server itself. tmux kill-session -a ends all sessions except the current one, or except the one given with -t."
+  - q: "How do I kill all detached tmux sessions?"
+    a: "tmux has no single command for it. Paste the output of tmux ls into the box on this page, press All detached and copy the commands."
   - q: "How do I exit tmux without killing the session?"
     a: "Detach with Ctrl-b d. The session and its programs keep running, and tmux attach brings you back."
 ---
 
-# Killing tmux sessions without losing the wrong one
+# tmux kill session: end one, all others or all of them
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 28 December 2026</p>
 
-Killing a tmux session closes its windows and ends the programs running in them. If you only want to leave and come back later, detach instead with `Ctrl-b d`. The commands below were run on tmux 3.6, and the output shown is what that server printed.
+To kill one tmux session, run `tmux kill-session -t name`. That closes its windows and ends the programs in them. To leave and come back later, press `Ctrl-b d` instead.
+
+<SessionPicker />
+
+The text stays in your browser. We ran the commands for 13 selections in bash and in zsh with tmux 3.8, and each time only the chosen sessions ended.
 
 ## Kill one session
 
@@ -38,7 +45,7 @@ Then:
 tmux kill-session -t notes
 ```
 
-`kill-session` destroys the session, closes the windows linked only to it and detaches any client looking at it. Without `-t` it kills the current session, which is what you want when you type it inside tmux. Exact names avoid surprises: `-t =notes` matches only a session called `notes`, while plain `-t notes` also accepts a name that starts with `notes`.
+`kill-session` destroys the session, closes the windows linked only to it and detaches any client looking at it. Without `-t` it kills the current session, which is what you want when you type it inside tmux. Careful with short names: `-t wor` also ends a session called `work`. For the exact name only, write `-t '=notes'`. The quotes matter in zsh, the default shell on a Mac. Without them zsh answers `notes not found`.
 
 Inside tmux you can do the same from the command prompt: press `Ctrl-b :`, type `kill-session` and press Enter. tmux has no default key for it.
 
@@ -49,8 +56,7 @@ tmux kill-session -a              # all sessions except the current one
 tmux kill-session -a -t work      # all sessions except work
 ```
 
-On the test server above, `tmux kill-session -a -t work` left only `work`. This is the tidy-up command after a day of throwaway sessions.
-
+On the test server above, `tmux kill-session -a -t work` left only `work`. 
 ## Kill all sessions at once
 
 ```sh
@@ -78,7 +84,7 @@ tmux closes the pseudo-terminal of each pane, so programs receive a hangup signa
 
 Work saved to disk is not touched. Unsaved editor buffers and anything held only in memory are gone.
 
-## Killing a session that will not die
+## When the session does not go away
 
 - **"can't find session"**: the name is wrong or the session runs under another user or another tmux socket. Sessions started with `sudo tmux` belong to root's server.
 - **The session comes back**: something recreates it, for example a shell alias like `tmux new -A -s main` in your shell startup files, or a systemd unit.
