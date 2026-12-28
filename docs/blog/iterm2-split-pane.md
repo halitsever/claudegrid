@@ -96,6 +96,7 @@ tmux splits by percentage, so the columns stay even. [Terminals](/guide/terminal
 
 ## Related
 
+- [Ghostty vs iTerm2](/blog/ghostty-vs-iterm2): the same split keys in another terminal
 - [tmux split panes](/blog/tmux-split-panes): even grids with percentages
 - [tmux detach](/blog/tmux-detach): keep a grid running in the background
 - [Terminals](/guide/terminals): claudegrid's iTerm2, Terminal.app, kitty and WezTerm backends

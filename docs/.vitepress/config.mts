@@ -11,6 +11,7 @@ const BLOG: [string, string][] = [
   ["git-worktree-remove", "git worktree remove and prune"],
   ["xterm-kitty-unknown-terminal-type", "xterm-kitty unknown terminal"],
   ["git-worktree-vs-clone", "Worktree vs clone vs branch"],
+  ["ghostty-vs-iterm2", "Ghostty vs iTerm2"],
   ["iterm2-split-pane", "iTerm2 split panes"],
   ["tmux-cheat-sheet", "tmux cheat sheet"],
   ["tmux-scroll-up", "tmux scroll up"],
