@@ -5,6 +5,7 @@ import Faq from "./components/Faq.vue";
 import TmuxPractice from "./components/TmuxPractice.vue";
 import TeamBuilder from "./components/TeamBuilder.vue";
 import SessionPicker from "./components/SessionPicker.vue";
+import WorktreeCleaner from "./components/WorktreeCleaner.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -16,5 +17,6 @@ export default {
     app.component("TmuxPractice", TmuxPractice);
     app.component("TeamBuilder", TeamBuilder);
     app.component("SessionPicker", SessionPicker);
+    app.component("WorktreeCleaner", WorktreeCleaner);
   },
 } satisfies Theme;
