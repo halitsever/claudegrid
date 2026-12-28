@@ -8,6 +8,7 @@ import SessionPicker from "./components/SessionPicker.vue";
 import WorktreeCleaner from "./components/WorktreeCleaner.vue";
 import DetachKeys from "./components/DetachKeys.vue";
 import ThemeConverter from "./components/ThemeConverter.vue";
+import GhosttyTerm from "./components/GhosttyTerm.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -22,5 +23,6 @@ export default {
     app.component("WorktreeCleaner", WorktreeCleaner);
     app.component("DetachKeys", DetachKeys);
     app.component("ThemeConverter", ThemeConverter);
+    app.component("GhosttyTerm", GhosttyTerm);
   },
 } satisfies Theme;
