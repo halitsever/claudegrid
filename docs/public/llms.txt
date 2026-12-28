@@ -20,6 +20,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 
 ## Blog
 
+- [Claude Code agent teams](https://projects.halit.org/claudegrid/blog/claude-code-agent-teams): enabling teams, tmux panes, a builder for the prompt, costs, limits, and when separate sessions fit better
 - [tmux detach](https://projects.halit.org/claudegrid/blog/tmux-detach): detach and attach sessions, kick other clients
 - [tmux split panes](https://projects.halit.org/claudegrid/blog/tmux-split-panes): split keys, split-window sizes, layouts and grids
 - [git worktree add](https://projects.halit.org/claudegrid/blog/git-worktree-add): new, existing and remote branches, detached HEAD
