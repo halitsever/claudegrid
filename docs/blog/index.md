@@ -10,6 +10,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
 
 <ul class="post-list">
   <li>
+    <a href="./claude-code-agent-teams">Claude Code agent teams: setup, tmux panes and a builder</a>
+    <p>Turn teams on, give each teammate a pane, and keep two agents out of the same file.</p>
+  </li>
+  <li>
     <a href="./tmux-detach">tmux detach: leave a session running and come back</a>
     <p>Ctrl-b d, detaching from outside, kicking other clients, and attaching again.</p>
   </li>

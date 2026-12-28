@@ -128,4 +128,5 @@ It also names each pane in the border (`pane-border-status top`), setting the op
 - [tmux cheat sheet](/blog/tmux-cheat-sheet): pane, window and layout keys in one table
 - [tmux scroll up](/blog/tmux-scroll-up): read back through a pane's output
 - [Terminals](/guide/terminals): how claudegrid builds grids in each terminal
+- [Claude Code agent teams](/blog/claude-code-agent-teams): one pane per teammate
 - [Claude Code worktrees](/claude-code-worktree): one branch per pane

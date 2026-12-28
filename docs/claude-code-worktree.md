@@ -144,4 +144,5 @@ Without `--force`, cleaning never throws work away: worktrees with uncommitted c
 - [The --worktrees option](/guide/worktrees): reference for the flag and the config key
 - [What is a git worktree?](/blog/what-is-a-git-worktree): the git side, explained
 - [git worktree remove, prune and cleanup](/blog/git-worktree-remove): removing them by hand
+- [Claude Code agent teams](/blog/claude-code-agent-teams): when the agents should talk to each other
 - [Run Claude Code in tmux](/guide/tmux): grids on a server over SSH
