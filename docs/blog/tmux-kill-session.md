@@ -115,5 +115,5 @@ Without `--force`, `clean` skips worktrees that have uncommitted changes and kee
 
 - [tmux detach: leave a session running and come back](/blog/tmux-detach)
 - [tmux cheat sheet](/blog/tmux-cheat-sheet)
-- [Renaming tmux windows and sessions](/blog/tmux-rename-window)
+- [Rename a tmux session, window or pane](/blog/tmux-rename-window)
 - [git worktree remove, prune and cleanup](/blog/git-worktree-remove)

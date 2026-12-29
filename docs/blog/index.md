@@ -74,7 +74,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Where tmux.conf lives, a tested starting config and source-file.</p>
   </li>
   <li>
-    <a href="./tmux-rename-window">tmux rename window and session</a>
+    <a href="./tmux-rename-window">tmux rename session, window or pane</a>
     <p>Ctrl-b , and Ctrl-b $, and why automatic-rename changes names back.</p>
   </li>
 </ul>

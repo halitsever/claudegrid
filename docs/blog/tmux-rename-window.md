@@ -1,9 +1,11 @@
 ---
-title: "tmux Rename Window and Session: Keys and Commands"
+title: "tmux Rename Session, Window or Pane: Keys and Commands"
 titleTemplate: false
-description: "Rename a tmux window with Ctrl-b , or rename-window, rename a session with Ctrl-b $, and stop automatic-rename from changing the names back behind you."
+description: "Rename a tmux session with Ctrl-b $, a window with Ctrl-b , and a pane with select-pane -T. Plus how to stop tmux from changing the names back."
 date: 2026-11-28
 faq:
+  - q: "How do I rename a pane in tmux?"
+    a: "Run tmux select-pane -T name. The name only shows with set -w pane-border-status top, and set -p allow-set-title off keeps programs from changing it."
   - q: "How do I rename a window in tmux?"
     a: "Press Ctrl-b , then type the new name and press Enter. From a shell, run tmux rename-window name, or tmux rename-window -t session:index name for another window."
   - q: "How do I rename a tmux session?"
@@ -12,39 +14,60 @@ faq:
     a: "automatic-rename is on by default and names the window after the running command. Naming a window yourself turns it off for that window; set-option -wg automatic-rename off turns it off everywhere."
 ---
 
-# Renaming tmux windows and sessions so the names stick
+# How to rename a tmux session, window or pane
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 29 December 2026</p>
 
-Window names show in the tmux status bar, and session names are what you type after `tmux attach -t`. Both can be set when you create them or renamed later. Tested on tmux 3.6.
+| Rename | Press | Or type in a shell |
+| --- | --- | --- |
+| Session | `Ctrl-b` `$` | `tmux rename-session new` |
+| Window (tab) | `Ctrl-b` `,` | `tmux rename-window new` |
+| Pane | no key | `tmux select-pane -T new` |
 
-## Rename the current window
+With the keys, tmux shows the old name in the bottom line. Delete it, type the new one and press Enter. Everything keeps running.
 
-Press `Ctrl-b ,`. The status line turns into a prompt holding the current name; delete it, type the new one and press Enter.
+## Rename a session from outside
 
-From a shell inside tmux:
+You don't have to attach first. Give the old name after `-t`:
 
 ```sh
-tmux rename-window editor
+tmux ls
+tmux rename-session -t old new
 ```
 
-`renamew` is the short alias.
+If the new name is taken, tmux says `duplicate session` and changes nothing.
 
-## Rename another window
+**Leave out dots and colons.** Older versions turn them into underscores. tmux 3.8 keeps them, and then can't find the session by its name, because `a.b:c` means "session, window, pane" to it. We named one `a.b:c`, and every command with `-t a.b:c` failed with `can't find window: c`. The way out is the number of the session:
 
-Give a target as `session:index` or `session:name`:
+```sh
+tmux ls -F '#{session_id} #{session_name}'
+tmux rename-session -t '$0' api
+```
+
+## Rename a window
+
+tmux calls its tabs windows. For a window you are not in, give the session and the window number:
 
 ```sh
 tmux rename-window -t api:0 editor
-tmux list-windows -t api
 ```
 
-```txt
-0: editor* (1 panes) [80x24] [layout b25d,80x24,0,0,0] @0 (active)
-1: logs (1 panes) [80x24] [layout b260,80x24,0,0,3] @3
+## Rename a pane
+
+A pane has a title. Set it, then make the borders show it:
+
+```sh
+tmux select-pane -T server
+tmux set -w pane-border-status top
 ```
 
-This works from outside tmux too, as long as you talk to the same tmux server.
+Many shells and programs write their own title, and yours is gone at the next prompt. From tmux 3.5 on you can lock it for this pane:
+
+```sh
+tmux set -p allow-set-title off
+```
+
+In our test a program changed the title right away without this line and could not with it. For another pane, add `-t` and its number, such as `-t api:0.1`.
 
 ## Name it when you create it
 
@@ -53,31 +76,19 @@ tmux new -s api -n editor        # session api, first window editor
 tmux new-window -n logs          # new window called logs
 ```
 
-## Rename a session
-
-| Where | How |
-| --- | --- |
-| inside tmux | `Ctrl-b $`, type the name, Enter |
-| any shell | `tmux rename-session -t old new` |
-| inside tmux, the current session | `tmux rename-session new` |
-
-`rename` is the alias. Session names cannot keep colons or dots, because tmux uses those in targets such as `api:1.0`. tmux replaces them with underscores: a session created as `a.b:c` shows up in `tmux ls` as `a_b_c`.
-
-## Why names change back
+## Why window names change back
 
 Two options decide whether a window keeps its name.
 
 **automatic-rename** is on by default. tmux names the window after the command running in its active pane, using `automatic-rename-format`, which is `#{pane_current_command}` plus markers for copy mode and dead panes. So a window shows `zsh`, then `vim`, then `zsh` again.
 
-The manual says automatic renaming is switched off for a single window as soon as you name it: with `-n` on `new-window` or `new-session`, with `rename-window`, or with a terminal escape sequence. We checked it: after `new-window -n logs`, that window reported `automatic-rename` as 0. To turn it off for every window:
+The manual says automatic renaming is switched off for a single window as soon as you name it: with `-n` on `new-window` or `new-session`, with `rename-window`, or with a terminal escape sequence. We checked it: after `new-window -n logs`, that window reported `automatic-rename off`. To hand a window back to tmux, run `tmux set -w -u automatic-rename`. To turn it off for every window:
 
 ```sh
 set-option -wg automatic-rename off
 ```
 
-**allow-rename** decides whether programs in the pane may rename the window with the `\ek...\e\\` escape sequence. It is off by default in tmux 3.6. If your window names change to whatever a remote shell prompt prints, check whether your config turns it on.
-
-The pane title is a different thing. Programs set it with the usual terminal title sequence, it shows in `#{pane_title}`, and it does not rename the window unless your status format uses it.
+**allow-rename** decides whether programs in the pane may rename the window with the `\ek...\e\\` escape sequence. It is off by default, also in tmux 3.8. If your window names change to whatever a remote shell prompt prints, check whether your config turns it on.
 
 ## Using names in scripts
 
@@ -111,5 +122,6 @@ Renaming the window or session afterwards with the keys above is fine; the agent
 
 - [tmux cheat sheet](/blog/tmux-cheat-sheet)
 - [tmux kill session](/blog/tmux-kill-session)
+- [Detach from a session and come back](/blog/tmux-detach)
 - [The tmux config file](/blog/tmux-config)
 - [Run Claude Code in tmux](/guide/tmux)
