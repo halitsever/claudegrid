@@ -11,6 +11,7 @@ import ThemeConverter from "./components/ThemeConverter.vue";
 import GhosttyTerm from "./components/GhosttyTerm.vue";
 import GitUndo from "./components/GitUndo.vue";
 import GitSquash from "./components/GitSquash.vue";
+import GitRevert from "./components/GitRevert.vue";
 import Caffeinate from "./components/Caffeinate.vue";
 import "./style.css";
 import "./landing.css";
@@ -29,6 +30,7 @@ export default {
     app.component("GhosttyTerm", GhosttyTerm);
     app.component("GitUndo", GitUndo);
     app.component("GitSquash", GitSquash);
+    app.component("GitRevert", GitRevert);
     app.component("Caffeinate", Caffeinate);
   },
 } satisfies Theme;

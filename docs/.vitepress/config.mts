@@ -7,6 +7,7 @@ const BLOG: [string, string][] = [
   ["tmux-detach", "tmux detach"],
   ["tmux-split-panes", "tmux split panes"],
   ["git-undo-last-commit", "git undo"],
+  ["git-revert-commit", "git revert"],
   ["git-squash-commits", "git squash"],
   ["git-worktree-add", "git worktree add"],
   ["what-is-a-git-worktree", "What is a git worktree?"],

@@ -30,6 +30,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Pick what went wrong and get the command that doesn't delete your work.</p>
   </li>
   <li>
+    <a href="./git-revert-commit">git revert: take back a commit, and only that one</a>
+    <p>One commit, several, a merge or one file, and why revert is not "go back to".</p>
+  </li>
+  <li>
     <a href="./git-squash-commits">How to squash git commits into one</a>
     <p>The last few, a whole branch or a merge, and the reset that deletes other people's work.</p>
   </li>
