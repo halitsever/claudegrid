@@ -19,7 +19,7 @@ const BLOG: [string, string][] = [
   ["tmux-kill-session", "tmux kill session"],
   ["tmux-vs-screen", "tmux vs screen"],
   ["tmux-config", "tmux config file"],
-  ["tmux-rename-window", "tmux rename window"],
+  ["tmux-rename-window", "tmux rename session"],
   ["claude-code-agent-teams", "Claude Code agent teams"],
 ];
 const author = { "@type": "Person", name: "Halit Sever", url: "https://halit.org" };
