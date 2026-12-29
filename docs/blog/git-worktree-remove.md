@@ -141,6 +141,7 @@ Without `--force` it skips worktrees with uncommitted changes and keeps branches
 
 ## Related
 
+- [Delete a git branch: local, remote or both](/blog/git-delete-branch)
 - [git worktree add](/blog/git-worktree-add): creating them
 - [What is a git worktree?](/blog/what-is-a-git-worktree): what is shared and what is not
 - [Claude Code worktrees](/claude-code-worktree): one branch per agent

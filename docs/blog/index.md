@@ -30,6 +30,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Pick what went wrong and get the command that doesn't delete your work.</p>
   </li>
   <li>
+    <a href="./git-delete-branch">Delete a git branch: local, remote or both</a>
+    <p>Why git refuses, how to clean up branches that are gone on GitHub, and how to get one back.</p>
+  </li>
+  <li>
     <a href="./git-revert-commit">git revert: take back a commit, and only that one</a>
     <p>One commit, several, a merge or one file, and why revert is not "go back to".</p>
   </li>
