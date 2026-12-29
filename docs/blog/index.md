@@ -14,6 +14,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Turn teams on, give each teammate a pane, and keep two agents out of the same file.</p>
   </li>
   <li>
+    <a href="./caffeinate-mac">caffeinate: keep a Mac awake from the terminal</a>
+    <p>For a command, a set time or a running program, and why -t 2h lasts two seconds.</p>
+  </li>
+  <li>
     <a href="./tmux-detach">tmux detach: leave a session running and come back</a>
     <p>The keys for one tmux or for tmux inside tmux, detaching from outside, and attaching again.</p>
   </li>
