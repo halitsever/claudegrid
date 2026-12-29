@@ -34,6 +34,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Why git refuses, how to clean up branches that are gone on GitHub, and how to get one back.</p>
   </li>
   <li>
+    <a href="./git-checkout-tag">git checkout a tag, push it, move it or delete it</a>
+    <p>What a detached HEAD means, why a deleted tag comes back, and how to find the newest version.</p>
+  </li>
+  <li>
     <a href="./git-revert-commit">git revert: take back a commit, and only that one</a>
     <p>One commit, several, a merge or one file, and why revert is not "go back to".</p>
   </li>
