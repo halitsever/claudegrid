@@ -8,6 +8,7 @@ const BLOG: [string, string][] = [
   ["tmux-split-panes", "tmux split panes"],
   ["git-undo-last-commit", "git undo"],
   ["git-delete-branch", "git delete branch"],
+  ["git-checkout-tag", "git checkout tag"],
   ["git-revert-commit", "git revert"],
   ["git-squash-commits", "git squash"],
   ["git-worktree-add", "git worktree add"],

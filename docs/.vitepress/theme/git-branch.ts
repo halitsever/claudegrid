@@ -10,9 +10,9 @@ export const WHERES: [Where, string][] = [
   ["back", "Nothing, I want a deleted branch back"],
 ];
 
-const quote = (s: string) => (/^[\w./@+-]+$/.test(s) ? s : `'${s.replace(/'/g, "'\\''")}'`);
+export const quote = (s: string) => (/^[\w./@+-]+$/.test(s) ? s : `'${s.replace(/'/g, "'\\''")}'`);
 /** The rules of git check-ref-format that people run into. */
-const valid = (s: string) => !!s && !/[\s~^:?*[\\]|\.\.|@\{|\/\/|^[-/]|[/.]$|\.lock$/.test(s);
+export const valid = (s: string) => !!s && !/[\s~^:?*[\\]|\.\.|@\{|\/\/|^[-/]|[/.]$|\.lock$/.test(s);
 
 export function remove(where: Where, branch: string, force = false): Answer {
   const none = { code: "", notes: [] };

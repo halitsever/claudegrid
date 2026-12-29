@@ -123,6 +123,7 @@ Sources: git's pages on [branch](https://git-scm.com/docs/git-branch), [push](ht
 
 ## Related
 
+- [git checkout a tag, push it or delete it](/blog/git-checkout-tag)
 - [git worktree remove and prune](/blog/git-worktree-remove)
 - [git revert: take back a commit](/blog/git-revert-commit)
 - [Undo the last git commit, add, merge or rebase](/blog/git-undo-last-commit)
