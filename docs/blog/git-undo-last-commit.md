@@ -140,6 +140,7 @@ Sources: git's pages on [reset](https://git-scm.com/docs/git-reset), [revert](ht
 
 ## Related
 
+- [Squash git commits into one](/blog/git-squash-commits)
 - [git worktree add](/blog/git-worktree-add): work on two branches at once
 - [git worktree remove and prune](/blog/git-worktree-remove)
 - [Worktree vs clone vs branch](/blog/git-worktree-vs-clone)
