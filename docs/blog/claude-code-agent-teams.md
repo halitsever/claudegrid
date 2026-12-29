@@ -139,6 +139,7 @@ tmux -L claude-swarm-12345 kill-session -t claude-swarm
 
 ## Related
 
+- [Keep the Mac awake with caffeinate](/blog/caffeinate-mac)
 - [Claude Code worktrees](/claude-code-worktree): one branch per agent
 - [tmux split panes](/blog/tmux-split-panes): sizes and layouts for a team of four
 - [tmux detach](/blog/tmux-detach): leave a session running on a server

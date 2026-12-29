@@ -22,6 +22,7 @@ const BLOG: [string, string][] = [
   ["tmux-vs-screen", "tmux vs screen"],
   ["tmux-config", "tmux config file"],
   ["tmux-rename-window", "tmux rename session"],
+  ["caffeinate-mac", "caffeinate on Mac"],
   ["claude-code-agent-teams", "Claude Code agent teams"],
 ];
 const author = { "@type": "Person", name: "Halit Sever", url: "https://halit.org" };
