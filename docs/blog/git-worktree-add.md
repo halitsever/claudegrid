@@ -142,6 +142,7 @@ New branches start from your current `HEAD`. If the branch already exists, claud
 
 ## Related
 
+- [Undo a git commit, merge or rebase](/blog/git-undo-last-commit)
 - [What is a git worktree?](/blog/what-is-a-git-worktree): the idea behind it
 - [git worktree remove, prune and cleanup](/blog/git-worktree-remove): the other end of the life cycle
 - [Git worktree vs clone vs branch](/blog/git-worktree-vs-clone): when a worktree is the right tool

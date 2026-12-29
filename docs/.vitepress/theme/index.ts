@@ -9,6 +9,7 @@ import WorktreeCleaner from "./components/WorktreeCleaner.vue";
 import DetachKeys from "./components/DetachKeys.vue";
 import ThemeConverter from "./components/ThemeConverter.vue";
 import GhosttyTerm from "./components/GhosttyTerm.vue";
+import GitUndo from "./components/GitUndo.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -24,5 +25,6 @@ export default {
     app.component("DetachKeys", DetachKeys);
     app.component("ThemeConverter", ThemeConverter);
     app.component("GhosttyTerm", GhosttyTerm);
+    app.component("GitUndo", GitUndo);
   },
 } satisfies Theme;
