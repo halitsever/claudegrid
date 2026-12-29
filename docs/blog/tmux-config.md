@@ -1,44 +1,90 @@
 ---
-title: "tmux Config File: Location, Examples and Reload"
+title: "tmux Reload Config: Command, Shortcut and File Location"
 titleTemplate: false
-description: "Where the tmux config file lives (~/.tmux.conf or ~/.config/tmux/tmux.conf), a short tested starting config, and how to reload it without restarting tmux."
+description: "Reload the tmux config without closing anything: one command, a shortcut, and why a change does not show up. Plus where tmux.conf lives and a tested example."
 date: 2026-11-28
 faq:
   - q: "Where is the tmux config file?"
-    a: "tmux reads /etc/tmux.conf and then ~/.tmux.conf, or $XDG_CONFIG_HOME/tmux/tmux.conf, or ~/.config/tmux/tmux.conf. None exists until you create one."
+    a: "Usually ~/.tmux.conf or ~/.config/tmux/tmux.conf. If both exist, tmux reads both, and the second one wins. Neither exists until you create it."
   - q: "How do I reload the tmux config?"
-    a: "Run tmux source-file ~/.tmux.conf from a shell inside tmux, or press Ctrl-b : and type source-file ~/.tmux.conf. The tmux server applies it without a restart."
+    a: "Run tmux source-file ~/.tmux.conf in a shell, or press Ctrl-b : and type source-file ~/.tmux.conf. Your sessions stay open."
   - q: "Why did removing a line from tmux.conf not change anything?"
-    a: "Reloading runs the file again on the running server, it does not reset options. A removed set line leaves the old value in place until you set it back or restart the server."
+    a: "Reloading runs the file again, it does not reset anything. Bring back the default with tmux set -gu and the name of the option, for example tmux set -gu status-left."
+  - q: "How do I reset tmux to its default config?"
+    a: "Rename your config file, then restart tmux with tmux kill-server. That closes every session. To only look at the defaults, start a second tmux with tmux -L test -f /dev/null."
 ---
 
-# Where tmux reads its config, and how to reload it
+# Reload the tmux config, and where the file lives
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 29 December 2026</p>
 
-tmux works without any config file, and most people start one only to turn on the mouse or change the prefix key. This post covers where tmux looks for the file, a short config where every line was tested on tmux 3.6, and the reload command.
+To reload the tmux config, run this in any shell. Your sessions and programs stay open:
+
+```sh
+tmux source-file ~/.tmux.conf
+```
+
+If your file is in the newer place, the path is `~/.config/tmux/tmux.conf`. Without a shell, press `Ctrl-b :` and type `source-file ~/.tmux.conf`.
+
+## A shortcut for reloading
+
+Add this line to your config and load it once with the command above. From then on `Ctrl-b r` reloads it:
+
+```sh
+bind r source-file ~/.tmux.conf \; display "tmux.conf reloaded"
+```
+
+`Ctrl-b r` normally redraws the screen. If you use that, pick another key.
+
+## Why a change doesn't show up
+
+| What happens | Why, and what helps |
+| --- | --- |
+| `No such file or directory` | Your config is in the other place. See [which files tmux reads](#where-the-file-goes) |
+| `no server running` | tmux isn't running. It reads the file at the next start |
+| You deleted a line, but it still works | A reload doesn't reset. Use `set -gu` |
+| You deleted a key binding, but it still works | `tmux unbind r` removes it, here for `r` |
+| Nothing changes at all | One unknown command, even at the end, and tmux skips the whole file. [Check it](#checking-a-config-for-mistakes) |
+| One line is ignored | A second config file overrides it |
+
+The third one surprises most people. I put `set -g status-left hello` into the file, reloaded, deleted the line and reloaded again. The status bar still said hello. This brings the default back:
+
+```sh
+tmux set -gu status-left
+```
+
+Restarting tmux with `tmux kill-server` also works, but it closes every session.
 
 ## Where the file goes
 
-From the FILES section of the tmux 3.6 manual, tmux reads the system file first and then the first user file it finds:
+tmux looks in these places, in this order:
 
-| File | Use |
-| --- | --- |
-| `/etc/tmux.conf` | system-wide, for every user |
-| `~/.tmux.conf` | the classic location |
-| `$XDG_CONFIG_HOME/tmux/tmux.conf` | when `XDG_CONFIG_HOME` is set |
-| `~/.config/tmux/tmux.conf` | the XDG default |
+1. `/etc/tmux.conf`, for every user of the computer
+2. `~/.tmux.conf`, the classic place
+3. `$XDG_CONFIG_HOME/tmux/tmux.conf`, only if you set that variable
+4. `~/.config/tmux/tmux.conf`, the newer place, since tmux 3.1
 
-None of them exist after installing tmux. Create one:
+With tmux from Homebrew on a Mac with Apple silicon, the first one is `/opt/homebrew/etc/tmux.conf`.
+
+**tmux doesn't stop at the first file.** It reads all that exist, and the last one wins. I tested this on tmux 3.8a with a different value in each file, and the code of 3.4 and 3.6 does the same. So an old `~/.config/tmux/tmux.conf` can quietly undo what you write into `~/.tmux.conf`. Keep only one.
+
+See the list your tmux went through. It names every place, also those without a file:
 
 ```sh
-mkdir -p ~/.config/tmux
-$EDITOR ~/.config/tmux/tmux.conf
+tmux display -p '#{config_files}'
 ```
 
-or simply edit `~/.tmux.conf`. Pick one, not both, so you always know which one is read.
+No config yet? Create one:
 
-`tmux -f /path/to/file` uses another file instead, and `tmux -f /dev/null` starts with none at all, which is handy for checking whether a problem comes from your config.
+```sh
+touch ~/.tmux.conf
+```
+
+`tmux -f /path/to/file` uses another file when tmux starts. To see whether a problem comes from your config, start a second tmux without one, next to your own:
+
+```sh
+tmux -L test -f /dev/null
+```
 
 ## A starting config
 
@@ -46,7 +92,7 @@ or simply edit `~/.tmux.conf`. Pick one, not both, so you always know which one 
 # Mouse: click panes, drag borders, scroll with the wheel (on by default since 3.8)
 set -g mouse on
 
-# More scrollback per pane (default 2000 lines)
+# More scrollback per pane (default 2000 lines; open panes follow since 3.7)
 set -g history-limit 50000
 
 # Number windows and panes from 1, and close gaps
@@ -63,25 +109,9 @@ bind r source-file ~/.tmux.conf \; display "tmux.conf reloaded"
 
 Every line is an ordinary tmux command. `set` is short for `set-option`, `setw` for `set-window-option`, and `-g` sets the global value that every session and window inherits. If your file lives under `~/.config/tmux/`, change the path in the `bind r` line.
 
-Binding `r` replaces tmux's default for that key, `refresh-client`, which redraws the screen. That is a fair trade for most people; pick another key if you use it.
-
-## Reloading the config
-
-tmux reads its config when the server starts, which is when the first session starts. Editing the file changes nothing in sessions that are already running until you load it again:
-
-```sh
-tmux source-file ~/.tmux.conf
-```
-
-Run it from a shell inside tmux, or press `Ctrl-b :` and type `source-file ~/.tmux.conf`. With the binding above, `Ctrl-b r` does it.
-
-A reload runs the file again; it does not reset anything first. We checked this on a test server: with `set -g mouse on` in the file, then that line removed and the file reloaded, `mouse` was still `on`. To undo a setting, set it back explicitly (`set -g mouse off`) or restart the server with `tmux kill-server`, which ends every session.
-
-Some settings also apply only to things created afterwards. `history-limit` is one: existing panes keep the limit they were created with.
-
 ## Checking a config for mistakes
 
-`source-file -n` parses the file without running it, and `-v` prints each command with its line number:
+`source-file -n` reads the file without running it, and `-v` prints each command with its line number:
 
 ```sh
 tmux source-file -nv ~/.tmux.conf
@@ -94,6 +124,8 @@ A typo comes back with the file and line:
 ```
 
 and the command exits with status 1, so it also works in scripts that install dotfiles.
+
+One such typo costs you the whole file: in my test on 3.8a, the correct lines above and below it weren't applied either. A wrong option name, such as `set -g nooption 5`, only loses its own line, and `-n` doesn't report it.
 
 ## Changing the prefix to Ctrl-a
 
@@ -120,6 +152,7 @@ tmux sets `TERM` inside panes from its `default-terminal` option, which is `tmux
 ## Related
 
 - [tmux cheat sheet](/blog/tmux-cheat-sheet)
+- [Rename a tmux session, window or pane](/blog/tmux-rename-window)
 - [How to scroll up in tmux](/blog/tmux-scroll-up)
 - [tmux vs screen](/blog/tmux-vs-screen)
 - [Fix xterm-kitty unknown terminal type](/blog/xterm-kitty-unknown-terminal-type)

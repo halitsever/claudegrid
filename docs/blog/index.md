@@ -70,7 +70,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Prefix keys, splits, sessions, scripting and serial ports, from both manuals.</p>
   </li>
   <li>
-    <a href="./tmux-config">tmux config file: location, examples and reload</a>
+    <a href="./tmux-config">Reload the tmux config, and where the file lives</a>
     <p>Where tmux.conf lives, a tested starting config and source-file.</p>
   </li>
   <li>

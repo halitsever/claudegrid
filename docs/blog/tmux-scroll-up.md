@@ -11,7 +11,7 @@ faq:
   - q: "How do I exit scroll mode in tmux?"
     a: "Press q. In the default emacs key mode Escape works too. Scrolling all the way back to the bottom with the mouse also leaves copy mode when it was entered by the wheel."
   - q: "Why can I not scroll back very far in tmux?"
-    a: "tmux keeps 2000 lines per pane by default. Raise history-limit in ~/.tmux.conf. The new limit applies to new windows and panes only."
+    a: "tmux keeps 2000 lines per pane by default. Raise history-limit in ~/.tmux.conf. Since tmux 3.7 the new limit also applies to open panes. In older versions it only applies to new ones."
 ---
 
 # Scroll up in tmux, with keys or the mouse
@@ -106,7 +106,9 @@ tmux keeps 2000 lines per pane by default. Older lines are dropped. To keep more
 set -g history-limit 50000
 ```
 
-The manual is explicit that this only applies to new windows: a pane keeps the limit it was created with. We checked it on a test server. After `seq 1 5000` in a pane, it held 1983 lines with a limit of 2000. Raising the limit to 50000 left that pane at 2000, while a window opened afterwards reported 50000. Set it in `~/.tmux.conf` before you start the session, or open new panes after changing it.
+Put it in `~/.tmux.conf` and [reload the config](/blog/tmux-config).
+
+Since tmux 3.7 this also applies to panes that are already open. I tried it on 3.8a: a pane that started with a limit of 100 lines kept 2978 lines after I raised the limit. In tmux 3.6 and older, a pane keeps the limit it was created with, so open a new one. `tmux -V` shows your version. Lines that are already gone don't come back.
 
 Each line costs memory in the tmux server, per pane, so very large values add up when you run many panes.
 
