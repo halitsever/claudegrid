@@ -6,6 +6,7 @@ const siteUrl = hostname + base;
 const BLOG: [string, string][] = [
   ["tmux-detach", "tmux detach"],
   ["tmux-split-panes", "tmux split panes"],
+  ["git-undo-last-commit", "git undo"],
   ["git-worktree-add", "git worktree add"],
   ["what-is-a-git-worktree", "What is a git worktree?"],
   ["git-worktree-remove", "git worktree remove and prune"],

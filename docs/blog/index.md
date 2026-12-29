@@ -22,6 +22,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>The split keys, split-window sizes in percent, layouts and an exact grid.</p>
   </li>
   <li>
+    <a href="./git-undo-last-commit">Undo the last git commit, add, merge or rebase</a>
+    <p>Pick what went wrong and get the command that doesn't delete your work.</p>
+  </li>
+  <li>
     <a href="./git-worktree-add">git worktree add: work on two branches at once</a>
     <p>New branches, existing branches, remote branches and detached HEADs.</p>
   </li>
