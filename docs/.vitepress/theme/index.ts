@@ -10,6 +10,7 @@ import DetachKeys from "./components/DetachKeys.vue";
 import ThemeConverter from "./components/ThemeConverter.vue";
 import GhosttyTerm from "./components/GhosttyTerm.vue";
 import GitUndo from "./components/GitUndo.vue";
+import GitSquash from "./components/GitSquash.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -26,5 +27,6 @@ export default {
     app.component("ThemeConverter", ThemeConverter);
     app.component("GhosttyTerm", GhosttyTerm);
     app.component("GitUndo", GitUndo);
+    app.component("GitSquash", GitSquash);
   },
 } satisfies Theme;

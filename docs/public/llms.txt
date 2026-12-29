@@ -24,6 +24,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [tmux detach](https://projects.halit.org/claudegrid/blog/tmux-detach): the keys for one or several nested sessions, throwing other screens out, detaching from outside
 - [tmux split panes](https://projects.halit.org/claudegrid/blog/tmux-split-panes): split keys, split-window sizes, layouts and grids
 - [Undo the last git commit](https://projects.halit.org/claudegrid/blog/git-undo-last-commit): the command for a commit, git add, a merge, a rebase, a reset or a stash pop, pushed or not, each tested for what it deletes
+- [Squash git commits](https://projects.halit.org/claudegrid/blog/git-squash-commits): commands for the last few commits, a whole branch, a merge or a fix to an older commit, why reset --soft main can undo work on main, and how to undo a squash
 - [git worktree add](https://projects.halit.org/claudegrid/blog/git-worktree-add): new, existing and remote branches, detached HEAD
 - [What is a git worktree?](https://projects.halit.org/claudegrid/blog/what-is-a-git-worktree): main and linked worktrees and what they share
 - [git worktree remove and prune](https://projects.halit.org/claudegrid/blog/git-worktree-remove): paste git worktree list and get the commands that remove the chosen worktrees and merged branches

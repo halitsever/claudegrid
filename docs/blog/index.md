@@ -26,6 +26,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Pick what went wrong and get the command that doesn't delete your work.</p>
   </li>
   <li>
+    <a href="./git-squash-commits">How to squash git commits into one</a>
+    <p>The last few, a whole branch or a merge, and the reset that deletes other people's work.</p>
+  </li>
+  <li>
     <a href="./git-worktree-add">git worktree add: work on two branches at once</a>
     <p>New branches, existing branches, remote branches and detached HEADs.</p>
   </li>
