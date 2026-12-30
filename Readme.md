@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="docs/public/logo.svg" height="96" width="96" alt="claudegrid logo"/>
-<br/>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=claudegrid">
+<img src=".github/readme-banner.webp" width="100%" alt="claudegrid: run multiple Claude Code agents in parallel"/>
 
 <p align="center">
 Run multiple Claude Code agents in parallel with one command, on Linux and macOS.<br>
