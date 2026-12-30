@@ -28,7 +28,7 @@ CI (`.github/workflows/ci.yml`) runs these on Node 20, 22 and 24, plus a macOS j
 - Commit subjects use conventional-commit style, in English, with no body or trailer.
 - Work on a branch and open a PR. The owner merges.
 - Don't add emoji to new text. Code comments are short, one line where possible, and explain why. Format with Prettier (`.prettierrc`).
-- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the `title=` value of `api/repo-title` and the issue wrapper link may be corrected.
+- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the issue wrapper link may be corrected. `.github/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - The owner bumps the version, updates `CHANGELOG.md`, tags releases and publishes to npm.
 
 ## Docs site
