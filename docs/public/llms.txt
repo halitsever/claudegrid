@@ -11,7 +11,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [Desktop app](https://projects.halit.org/claudegrid/guide/app): `claudegrid ui`, a local window to set up, preview and launch panes
 - [Configuration](https://projects.halit.org/claudegrid/guide/configuration): `.claudegrid.json` and the user config, with every key
 - [Presets](https://projects.halit.org/claudegrid/guide/presets): named setups started with one word
-- [Claude Code worktrees](https://projects.halit.org/claudegrid/claude-code-worktree): one git worktree and branch per Claude Code agent, claude --worktree compared with claudegrid -w
+- [Claude Code worktrees](https://projects.halit.org/claudegrid/claude-code-worktree): how to use claude --worktree (command builder, .worktreeinclude, base branch, resume, errors), compared with claudegrid -w
 - [The --worktrees option](https://projects.halit.org/claudegrid/guide/worktrees): reference for -w and the worktrees key, branch names, listing and cleaning
 - [Terminals](https://projects.halit.org/claudegrid/guide/terminals): how each terminal builds the grid and how one is picked automatically
 - [Claude Code in tmux](https://projects.halit.org/claudegrid/guide/tmux): run the grid in tmux, detach and attach, use it over SSH

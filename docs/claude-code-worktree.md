@@ -1,12 +1,16 @@
 ---
-title: "Claude Code Worktrees: One Branch per Agent"
+title: "Claude Worktree: How to Use claude --worktree (-w)"
 titleTemplate: false
-description: "Run Claude Code in git worktrees so parallel agents never edit the same files: Claude Code's --worktree flag, and claudegrid -w for a grid of agents."
+description: "Start Claude Code in its own git worktree: build the claude --worktree command, take your .env along, pick the branch it starts from and clean up."
 faq:
   - q: "What is a worktree in Claude Code?"
     a: "A git worktree is a second checkout of the same repository on its own branch. Claude Code can start a session in one with claude --worktree, so that session edits its own copy of the files while sharing the repository history."
   - q: "Where does claude --worktree put the worktree?"
     a: "Under .claude/worktrees/<name>/ at the repository root, on a new branch named worktree-<name>. Anthropic suggests adding .claude/worktrees/ to .gitignore."
+  - q: "Why is my last commit missing in a Claude worktree?"
+    a: "By default the worktree starts from the default branch on the remote, so commits you have not pushed are not in it. Push them, or set worktree.baseRef to head."
+  - q: "Why does git say the worktree is locked?"
+    a: "Claude Code locks a worktree while an agent uses it, and a claude -p run leaves the lock behind. If no session is using it, run git worktree unlock on the folder and then git worktree remove."
   - q: "Where does claudegrid put its worktrees?"
     a: "Next to the repository, never inside it: ~/code/app.claudegrid/grid-pane-1 on branch claudegrid/grid/pane-1, and so on. A preset or -t name replaces grid in both."
   - q: "Do I need claudegrid to use worktrees with Claude Code?"
@@ -17,7 +21,62 @@ faq:
 
 # Give every Claude Code agent its own git worktree
 
-Two Claude Code sessions in the same checkout edit the same files, and sooner or later one overwrites the other. A git worktree fixes that: each agent gets its own folder and its own branch, while all of them share one repository history. Claude Code can create one worktree per session. claudegrid creates one per pane and opens the whole grid in one command:
+Two Claude Code sessions in the same checkout edit the same files, and sooner or later one overwrites the other. A git worktree fixes that: each session gets its own folder and its own branch, and all of them share one repository history. Claude Code makes one for you:
+
+```sh
+claude --worktree feature-auth     # or -w
+```
+
+## Build your claude --worktree command
+
+<WorktreeStart />
+
+## What claude --worktree does
+
+- The worktree goes under `.claude/worktrees/<name>/` in your repository, on a new branch `worktree-<name>`. Without a name, Claude makes one up. A slash in the name becomes a `+`.
+- Use the same name again and Claude opens the worktree that is already there.
+- Files that git ignores, such as `.env`, only come along if they are listed in a `.worktreeinclude` file. Installed dependencies are missing too, so ask Claude to install them.
+- When you close Claude, it removes a clean worktree of an unnamed session. With changes in it, it asks whether to keep or remove it. **Remove deletes the branch and the work in it.** Ignored files don't count as changes, so copy an edited `.env` out first.
+
+This follows [Anthropic's worktree docs](https://code.claude.com/docs/en/worktrees), read on 31 December 2026. The folder, the branch name, the starting commit, the copied `.env` and the lock were checked with Claude Code 2.1.358 in a test repository.
+
+## My last commit is missing
+
+A new worktree starts from the default branch **on the remote**. Commits you haven't pushed are not in it. Push them first, or start from your current commit:
+
+```sh
+claude --worktree feature-auth --settings '{"worktree":{"baseRef":"head"}}'
+```
+
+To make that the rule, put the same setting in `.claude/settings.json`:
+
+```json
+{ "worktree": { "baseRef": "head" } }
+```
+
+## Go back to a worktree
+
+Claude prints a session ID when you close it. Run this in the main checkout:
+
+```sh
+claude --worktree feature-auth --resume <session-id>
+```
+
+During a session you can also just ask Claude to "work in a worktree". For subagents, add `isolation: worktree` to the agent's file, and each one gets its own copy.
+
+## Errors you may see
+
+| Message | What to do |
+| --- | --- |
+| `Can only use --worktree in a git repository` | Run `git init` and make a first commit |
+| `cannot remove a locked working tree` | Close the session, then `git worktree unlock <folder>` |
+| `belongs to a different repository` | Use another name. This happens after a project was copied or moved |
+
+If you remove a worktree with git, its branch `worktree-<name>` stays. Merge or push it before you use the name again: Claude overwrites that branch without asking.
+
+## Several agents at once: claudegrid
+
+`claude --worktree` starts one session in one terminal. For one or two agents, that is all you need. claudegrid makes one worktree per pane and opens the whole grid:
 
 ```sh
 claudegrid -w -n 3
@@ -39,24 +98,7 @@ This is the plan `claudegrid -w -n 3 -b tmux --dry-run` prints in a repository a
 
 Three panes, three checkouts, three branches. Drop `--dry-run` and the grid opens with `claude` running in each.
 
-## Claude Code's own --worktree flag
-
-Claude Code has worktrees built in. From [Anthropic's worktree docs](https://code.claude.com/docs/en/worktrees), checked on 28 November 2026:
-
-```sh
-claude --worktree feature-auth     # or -w
-```
-
-- The worktree goes under `.claude/worktrees/<name>/` in your repository, on a new branch `worktree-<name>`. Without a name, Claude picks one.
-- New worktrees branch from the default branch on the remote. Set `worktree.baseRef` to `"head"` to branch from your current local `HEAD` instead.
-- A `.worktreeinclude` file (gitignore syntax) copies untracked files such as `.env` into each new worktree.
-- When you exit, Claude removes a clean worktree of an unnamed session and asks before it removes one with changes.
-
-Run the same command with another name in a second terminal and you have two isolated sessions. For one or two agents, that is all you need.
-
-## When a grid adds something
-
-claudegrid is for the case where you want several agents at once and want to see them side by side:
+### claude --worktree and claudegrid -w compared
 
 | | `claude --worktree` | `claudegrid -w` |
 | --- | --- | --- |
@@ -131,7 +173,7 @@ Without `--force`, cleaning never throws work away: worktrees with uncommitted c
 ## Before you start
 
 - The repository needs at least one commit, since worktrees branch off `HEAD`.
-- A worktree is a fresh checkout. Untracked files like `.env` and installed dependencies are not there, so each agent has to install them, or you copy them in.
+- A claudegrid worktree is a fresh checkout too, and claudegrid does not read `.worktreeinclude`. Copy `.env` in yourself and let each agent install the dependencies.
 - All worktrees share one `.git` directory, so commits made in one are visible from the others right away.
 - `claudegrid doctor` checks git, Claude Code and your terminals. `--dry-run` shows every git and terminal command first.
 
