@@ -40,7 +40,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [tmux cheat sheet](https://projects.halit.org/claudegrid/blog/tmux-cheat-sheet): default keys and commands for tmux 3.8, a tmux to practise in, print-friendly
 - [tmux scroll up](https://projects.halit.org/claudegrid/blog/tmux-scroll-up): copy mode, mouse wheel, search and history-limit
 - [tmux kill session](https://projects.halit.org/claudegrid/blog/tmux-kill-session): turns tmux ls output into the kill command, plus kill-server, windows and panes
-- [tmux vs screen](https://projects.halit.org/claudegrid/blog/tmux-vs-screen): differences from both manuals and when to use each
+- [tmux vs screen](https://projects.halit.org/claudegrid/blog/tmux-vs-screen): which to use, and a lookup that translates keys and commands both ways
 - [tmux config file](https://projects.halit.org/claudegrid/blog/tmux-config): reload with source-file or a shortcut, why a change does not show up, all files tmux reads and which one wins, a starting config
 - [tmux rename session, window or pane](https://projects.halit.org/claudegrid/blog/tmux-rename-window): keys and commands, names that break in tmux 3.8, automatic-rename
 

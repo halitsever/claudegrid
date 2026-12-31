@@ -90,7 +90,7 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>kill-session, kill-server, windows and panes, and what happens to programs.</p>
   </li>
   <li>
-    <a href="./tmux-vs-screen">tmux vs screen: differences, keys and when to use each</a>
+    <a href="./tmux-vs-screen">tmux vs screen: which to use, and every key in both</a>
     <p>Prefix keys, splits, sessions, scripting and serial ports, from both manuals.</p>
   </li>
   <li>

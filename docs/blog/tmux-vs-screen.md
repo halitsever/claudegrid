@@ -1,7 +1,7 @@
 ---
-title: "tmux vs screen: Differences, Keys and When to Use Each"
+title: "tmux vs screen: Which to Use, and Every Key in Both"
 titleTemplate: false
-description: "tmux and GNU screen compared from their manuals: prefix keys, splits, detach and attach, scrollback, scripting, serial ports and which one to pick in 2026."
+description: "tmux for new setups and split panes, screen for serial lines and old servers. Type a key or command from one and get the same thing in the other."
 date: 2026-11-28
 faq:
   - q: "Is tmux better than screen?"
@@ -9,37 +9,30 @@ faq:
   - q: "Can I use screen keys in tmux?"
     a: "Yes. Set the prefix to Ctrl-a with set -g prefix C-a, unbind C-b and bind C-a send-prefix in ~/.tmux.conf. Many screen users do exactly that."
   - q: "Is GNU screen still maintained?"
-    a: "Yes. GNU Screen 5.0.0 came out in August 2024, and 5.0.3 followed in November 2026 on ftp.gnu.org."
+    a: "Yes. GNU Screen 5.0.0 came out in August 2024, and 5.0.4 followed on 21 December 2026."
+  - q: "Do tmux and screen survive a reboot?"
+    a: "No. Both keep programs running after you disconnect or lose the SSH connection. A reboot ends the programs and the sessions."
 ---
 
-# GNU screen or tmux: how the two terminal multiplexers differ
+# tmux or GNU screen: which one to use
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 31 December 2026</p>
 
-tmux and GNU screen do the same basic job: they keep shells running on a machine after you disconnect, and let one terminal hold several of them. They differ in defaults, in how splits work and in how easy they are to drive from scripts. The comparison below comes from the tmux 3.6 and GNU Screen 4.9.1 manual pages, and from running both.
+Use **tmux** for a new setup, for split panes and for scripts. Use **screen** when it is already on the server and you only need a session that survives a disconnect, or when you talk to a serial device. Both keep your programs running when the SSH connection drops.
 
-## The short answer
+If you know one of them, look up the other here:
 
-Pick tmux for new setups, for split panes and for anything you want to script. Keep screen where it is already installed and you only need a session that survives a disconnect, or when you talk to a serial device.
+<TmuxScreen />
 
-## Side by side
+## Keys that do something else in the other one
 
-| | tmux | GNU screen |
-| --- | --- | --- |
-| Prefix key | `Ctrl-b` | `Ctrl-a` |
-| Start a named session | `tmux new -s work` | `screen -S work` |
-| Detach | `Ctrl-b d` | `Ctrl-a d` |
-| List sessions | `tmux ls` | `screen -ls` |
-| Reattach | `tmux attach -t work` | `screen -r work` |
-| Start detached | `tmux new -d -s work` | `screen -d -m -S work` |
-| New window | `Ctrl-b c` | `Ctrl-a c` |
-| Next / previous window | `Ctrl-b n` / `p` | `Ctrl-a n` / `p` |
-| Split top and bottom | `Ctrl-b "` | `Ctrl-a S` |
-| Split left and right | `Ctrl-b %` | `Ctrl-a \|` |
-| Move between splits | `Ctrl-b` arrow | `Ctrl-a Tab` |
-| Scrollback / copy mode | `Ctrl-b [` | `Ctrl-a [` |
-| Default scrollback | 2000 lines | 100 lines |
-| Config file | `~/.tmux.conf` | `~/.screenrc` |
+These catch people who switch. Each is pressed after the prefix, `Ctrl-b` in tmux and `Ctrl-a` in screen.
+
+- **`x`** closes the pane in tmux, after a question. In screen it locks the terminal and asks for a password.
+- **`s`** lists the sessions in tmux. In screen it stops the output, and the window looks frozen. `Ctrl-a q` starts it again.
+- **`"`** splits the window in tmux. In screen it lists the windows.
+- **`z`** zooms a pane in tmux. In screen it suspends screen, and `fg` brings it back.
+- **`k`** does nothing in tmux. In screen it closes the window.
 
 ## Splits are where they differ most
 
@@ -64,7 +57,14 @@ tmux send-keys -t build:0.1 'npm test' Enter
 tmux capture-pane -p -t build:0.1
 ```
 
-Targets like `build:0.1` (session, window, pane) and the `-F` format strings make it easy to build layouts and read state from scripts. screen can be scripted through `screen -X` and `-p`, but there is no equivalent of tmux's pane targets or formats.
+Targets like `build:0.1` (session, window, pane) and the `-F` format strings make it easy to build layouts and read state from scripts. screen can be scripted through `screen -X`, but it has no pane targets or formats.
+
+One trap in screen: a command sent to a session that was never attached goes nowhere. Name the window with `-p 0`:
+
+```sh
+screen -dmS build
+screen -S build -p 0 -X stuff "npm test$(printf '\r')"
+```
 
 ## Where screen is still the right tool
 
@@ -78,9 +78,11 @@ unbind C-b
 bind C-a send-prefix
 ```
 
-## Both are maintained
+## Versions
 
-This post uses tmux 3.6. GNU Screen moved to a 5.0 series in August 2024, and 5.0.3 is the newest release on ftp.gnu.org at the time of writing. The machine these tests ran on has screen 4.9.1 from its distribution, which is where the manual quotes come from.
+Both are maintained. tmux 3.8b came out on 30 December 2026 and GNU Screen 5.0.4 on 21 December 2026.
+
+Servers often have older ones. macOS still ships screen 4.00.03 from 2006. The commands and most keys above were run on that version and on tmux 3.8a, and compared with the [GNU Screen manual](https://www.gnu.org/software/screen/manual/screen.html).
 
 ## Why claudegrid uses tmux
 
@@ -92,7 +94,7 @@ This post uses tmux 3.6. GNU Screen moved to a 5.0 series in August 2024, and 5.
 
 ## Related
 
-- [tmux cheat sheet](/blog/tmux-cheat-sheet)
+- [tmux cheat sheet](/blog/tmux-cheat-sheet), with a box to practise the keys in
 - [tmux detach](/blog/tmux-detach)
 - [The tmux config file](/blog/tmux-config)
 - [Terminals claudegrid supports](/guide/terminals)
