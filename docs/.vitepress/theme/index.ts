@@ -6,6 +6,7 @@ import TmuxPractice from "./components/TmuxPractice.vue";
 import TeamBuilder from "./components/TeamBuilder.vue";
 import SessionPicker from "./components/SessionPicker.vue";
 import WorktreeCleaner from "./components/WorktreeCleaner.vue";
+import WorktreeStart from "./components/WorktreeStart.vue";
 import DetachKeys from "./components/DetachKeys.vue";
 import ThemeConverter from "./components/ThemeConverter.vue";
 import GhosttyTerm from "./components/GhosttyTerm.vue";
@@ -27,6 +28,7 @@ export default {
     app.component("TeamBuilder", TeamBuilder);
     app.component("SessionPicker", SessionPicker);
     app.component("WorktreeCleaner", WorktreeCleaner);
+    app.component("WorktreeStart", WorktreeStart);
     app.component("DetachKeys", DetachKeys);
     app.component("ThemeConverter", ThemeConverter);
     app.component("GhosttyTerm", GhosttyTerm);
