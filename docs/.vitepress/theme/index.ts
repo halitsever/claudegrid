@@ -16,6 +16,7 @@ import GitTag from "./components/GitTag.vue";
 import GitBranchDelete from "./components/GitBranchDelete.vue";
 import GitRevert from "./components/GitRevert.vue";
 import Caffeinate from "./components/Caffeinate.vue";
+import TmuxScreen from "./components/TmuxScreen.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -38,5 +39,6 @@ export default {
     app.component("GitBranchDelete", GitBranchDelete);
     app.component("GitRevert", GitRevert);
     app.component("Caffeinate", Caffeinate);
+    app.component("TmuxScreen", TmuxScreen);
   },
 } satisfies Theme;
