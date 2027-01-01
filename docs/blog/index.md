@@ -18,6 +18,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>For a command, a set time or a running program, and why -t 2h lasts two seconds.</p>
   </li>
   <li>
+    <a href="./xattr-mac">xattr: read and remove file attributes on a Mac</a>
+    <p>Get the command for a file or app, and see what each attribute means.</p>
+  </li>
+  <li>
     <a href="./tmux-detach">tmux detach: leave a session running and come back</a>
     <p>The keys for one tmux or for tmux inside tmux, detaching from outside, and attaching again.</p>
   </li>

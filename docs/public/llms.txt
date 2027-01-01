@@ -24,6 +24,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [tmux detach](https://projects.halit.org/claudegrid/blog/tmux-detach): the keys for one or several nested sessions, throwing other screens out, detaching from outside
 - [tmux split panes](https://projects.halit.org/claudegrid/blog/tmux-split-panes): split keys, split-window sizes, layouts and grids
 - [caffeinate on Mac](https://projects.halit.org/claudegrid/blog/caffeinate-mac): keep a Mac awake for a command, a time or a running program, what each option does on macOS 26, and why -t 2h lasts two seconds
+- [xattr on Mac](https://projects.halit.org/claudegrid/blog/xattr-mac): list, read and remove extended attributes, com.apple.quarantine and com.apple.provenance explained, what xattr -cr deletes, and error messages tested on macOS 26
 - [Undo the last git commit](https://projects.halit.org/claudegrid/blog/git-undo-last-commit): the command for a commit, git add, a merge, a rebase, a reset or a stash pop, pushed or not, each tested for what it deletes
 - [Delete a git branch](https://projects.halit.org/claudegrid/blog/git-delete-branch): local, remote or both, what "not fully merged" and "used by worktree" mean, cleaning up branches that are gone on the server, and getting a deleted branch back
 - [git checkout tag](https://projects.halit.org/claudegrid/blog/git-checkout-tag): check out a tag, branch from it, create, push, list, move and delete tags, with tested error messages
