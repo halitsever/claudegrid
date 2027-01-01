@@ -19,6 +19,7 @@ import Caffeinate from "./components/Caffeinate.vue";
 import TmuxScreen from "./components/TmuxScreen.vue";
 import WorktreeAdd from "./components/WorktreeAdd.vue";
 import WorktreeError from "./components/WorktreeError.vue";
+import TmuxWheel from "./components/TmuxWheel.vue";
 import Xattr from "./components/Xattr.vue";
 import XattrRead from "./components/XattrRead.vue";
 import "./style.css";
@@ -46,6 +47,7 @@ export default {
     app.component("TmuxScreen", TmuxScreen);
     app.component("WorktreeAdd", WorktreeAdd);
     app.component("WorktreeError", WorktreeError);
+    app.component("TmuxWheel", TmuxWheel);
     app.component("Xattr", Xattr);
     app.component("XattrRead", XattrRead);
   },
