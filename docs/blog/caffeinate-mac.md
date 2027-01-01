@@ -118,6 +118,7 @@ Source: `man caffeinate` and `man pmset`, compared with macOS 26.7 on 29 Decembe
 ## Related
 
 - [tmux detach](/blog/tmux-detach): leave a session running and come back
+- [xattr on a Mac](/blog/xattr-mac): what the @ behind a file means
 - [tmux split panes](/blog/tmux-split-panes)
 - [Claude Code agent teams](/blog/claude-code-agent-teams)
 - [Ghostty vs iTerm2](/blog/ghostty-vs-iterm2)
