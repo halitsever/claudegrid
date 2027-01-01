@@ -17,6 +17,8 @@ import GitBranchDelete from "./components/GitBranchDelete.vue";
 import GitRevert from "./components/GitRevert.vue";
 import Caffeinate from "./components/Caffeinate.vue";
 import TmuxScreen from "./components/TmuxScreen.vue";
+import WorktreeAdd from "./components/WorktreeAdd.vue";
+import WorktreeError from "./components/WorktreeError.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -40,5 +42,7 @@ export default {
     app.component("GitRevert", GitRevert);
     app.component("Caffeinate", Caffeinate);
     app.component("TmuxScreen", TmuxScreen);
+    app.component("WorktreeAdd", WorktreeAdd);
+    app.component("WorktreeError", WorktreeError);
   },
 } satisfies Theme;

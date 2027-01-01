@@ -46,8 +46,8 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>The last few, a whole branch or a merge, and the reset that deletes other people's work.</p>
   </li>
   <li>
-    <a href="./git-worktree-add">git worktree add: work on two branches at once</a>
-    <p>New branches, existing branches, remote branches and detached HEADs.</p>
+    <a href="./git-worktree-add">git worktree add: get the command, or paste the error</a>
+    <p>A builder for new, existing and remote branches, and a fix for each error message.</p>
   </li>
   <li>
     <a href="./what-is-a-git-worktree">What is a git worktree?</a>
