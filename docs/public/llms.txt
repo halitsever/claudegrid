@@ -29,7 +29,7 @@ Install with `npm install -g @halitsever/claudegrid` (Node.js 20+), or via the `
 - [git checkout tag](https://projects.halit.org/claudegrid/blog/git-checkout-tag): check out a tag, branch from it, create, push, list, move and delete tags, with tested error messages
 - [git revert](https://projects.halit.org/claudegrid/blog/git-revert-commit): take back one commit, several, a merge or one file without rewriting history, and go back to the state of an old commit, each command tested
 - [Squash git commits](https://projects.halit.org/claudegrid/blog/git-squash-commits): commands for the last few commits, a whole branch, a merge or a fix to an older commit, why reset --soft main can undo work on main, and how to undo a squash
-- [git worktree add](https://projects.halit.org/claudegrid/blog/git-worktree-add): new, existing and remote branches, detached HEAD
+- [git worktree add](https://projects.halit.org/claudegrid/blog/git-worktree-add): command builder for new, existing and remote branches, tags and commits, and a fix for each error message
 - [What is a git worktree?](https://projects.halit.org/claudegrid/blog/what-is-a-git-worktree): main and linked worktrees and what they share
 - [git worktree remove and prune](https://projects.halit.org/claudegrid/blog/git-worktree-remove): paste git worktree list and get the commands that remove the chosen worktrees and merged branches
 - [xterm-kitty unknown terminal type](https://projects.halit.org/claudegrid/blog/xterm-kitty-unknown-terminal-type): kitty terminfo over SSH

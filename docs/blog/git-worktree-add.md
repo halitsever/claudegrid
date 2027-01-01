@@ -1,122 +1,115 @@
 ---
-title: "git worktree add: Work on Two Branches at Once"
+title: "git worktree add: Command Builder and Error Fixes"
 titleTemplate: false
-description: "How git worktree add works: create a worktree on a new or existing branch, track a remote branch, use a detached HEAD, and fix 'already used by worktree'."
+description: "Build the git worktree add command for a new, existing or remote branch, a tag or a commit. Paste an error such as 'already used by worktree' to get the fix."
 date: 2026-11-28
 faq:
   - q: "How do I create a git worktree for a new branch?"
-    a: "Run git worktree add -b <branch> <path>. The branch starts at HEAD unless you pass a starting commit after the path, for example git worktree add -b fix ../app-fix origin/main."
+    a: "Run git worktree add -b <branch> <path>. The branch starts at your current commit unless you pass a starting point after the path, for example git worktree add --no-track -b fix ../app-fix origin/main."
   - q: "How do I create a worktree for an existing branch?"
-    a: "Run git worktree add <path> <branch>. Git refuses if that branch is already checked out in another worktree, since one branch can only be checked out once."
+    a: "Run git worktree add <path> <branch>, without -b. Git refuses if that branch is already checked out in another folder."
+  - q: "How do I create a worktree from a remote branch?"
+    a: "Run git fetch, then git worktree add --track -b review ../review origin/review. If you pass origin/review without -b, you get a detached HEAD and no branch."
   - q: "What does git worktree add do without a branch name?"
-    a: "git worktree add ../hotfix creates a new branch named after the last part of the path, hotfix, starting at HEAD, and checks it out in ../hotfix."
+    a: "git worktree add ../hotfix makes a branch named after the last part of the path, hotfix, from your current commit. If a branch hotfix exists, git checks that one out."
   - q: "Where should I put worktrees?"
-    a: "Anywhere outside the main working tree is simplest, usually a sibling folder such as ../app-hotfix. Inside the repository they show up as untracked files unless you ignore them."
+    a: "Next to the repository, for example ../app-hotfix. Inside the repository they show up as untracked files unless you ignore them."
 ---
 
-# git worktree add: check out a second branch in its own folder
+# git worktree add: get the command, or paste the error
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 1 January 2027</p>
 
-`git worktree add` checks out a branch into a second folder, linked to the same repository. You can build a hotfix in one folder while a feature branch sits untouched in another, with no stashing and no second clone. The commands and error messages below were run with git 2.53 and match the `git-worktree` manual page.
+`git worktree add` checks out a branch into a second folder of the same repository. You can fix a bug there while your feature branch stays as it is, without a stash or a second clone. Say what you need and copy the command:
+
+<WorktreeAdd />
+
+The commands and messages on this page were run with git 2.54.
 
 ## The syntax
 
-```txt
-git worktree add [-f] [--detach] [--checkout] [--lock [--reason <string>]]
-                 [--orphan] [(-b | -B) <new-branch>] <path> [<commit-ish>]
+```sh
+git worktree add [-b <new-branch>] <path> [<commit-ish>]
 ```
 
-The path comes first, then what to check out. The common cases follow.
+The path comes first, then what to check out. That is the other way round from what many people type.
 
-## A new branch
+| You type | You get |
+| --- | --- |
+| `add ../fix` | A branch `fix` from your current commit, or the one that exists |
+| `add -b login ../fix` | A new branch `login` |
+| `add ../fix login` | The branch `login` you already have |
+| `add --detach ../fix v1.4.0` | The tag, without a branch |
+| `add --orphan -b docs ../docs` | A branch with no history and no files |
+
+`-B` is like `-b`, but it moves a branch that already exists to the new start. The commits only it had are then hard to find, so use it with care.
+
+## Start from origin/main without following it
 
 ```sh
-git worktree add -b feature/login ../app-login
-```
-
-```txt
-Preparing worktree (new branch 'feature/login')
-HEAD is now at 72c48cd init
-```
-
-`-b` creates the branch, starting from `HEAD`. To start it somewhere else, add the starting point after the path:
-
-```sh
-git worktree add -b hotfix/crash ../app-hotfix origin/main
-```
-
-`-b` refuses to overwrite a branch that already exists. `-B` resets it to the starting point instead, so use it with care.
-
-## The shortcut: let the path name the branch
-
-With no branch and no `-b`, git uses the last part of the path:
-
-```sh
-git worktree add ../hotfix
-```
-
-This creates a branch `hotfix` from `HEAD` and checks it out in `../hotfix`. If a branch `hotfix` already exists and is not checked out anywhere, git uses it instead of creating one.
-
-## An existing branch
-
-```sh
-git worktree add ../app-review review/payments
-```
-
-If `review/payments` only exists on a remote, say `origin/review/payments`, and in exactly one remote, git creates a local branch that tracks it, as if you had run:
-
-```sh
-git worktree add --track -b review/payments ../app-review origin/review/payments
-```
-
-## "already used by worktree"
-
-One branch can be checked out in one place at a time. Try to add `main` while it is checked out in your main folder:
-
-```sh
-git worktree add ../x main
+git worktree add -b fix-login ../app-login origin/main
 ```
 
 ```txt
-fatal: 'main' is already used by worktree at '/home/me/code/app'
+Preparing worktree (new branch 'fix-login')
+branch 'fix-login' set up to track 'origin/main'.
 ```
 
-Use a new branch instead (`-b`), or a detached HEAD (below). `--force` overrides the check, but two folders on one branch is rarely what you want, since a commit in one moves the branch under the other.
-
-## A detached HEAD for throwaway work
+Read the second line. Your new branch now has `origin/main` as its upstream, so `git status` compares it with main and `git pull` brings main in. Add `--no-track` if you don't want that, and set the real upstream with your first push:
 
 ```sh
-git worktree add -d ../app-test
+git worktree add --no-track -b fix-login ../app-login origin/main
+git -C ../app-login push -u origin fix-login
 ```
 
-`-d` (`--detach`) checks out the current commit without any branch. It is good for running tests on an old commit or trying something you will throw away.
-
-## Checking the result
+## Check out a remote branch
 
 ```sh
-git worktree list
+git fetch origin
+git worktree add ../review review
 ```
+
+If there is no local `review` and exactly one remote has it, git makes the local branch and connects the two. With a second remote that also has `review`, the same command ends in `fatal: invalid reference: review`. Then name the remote:
+
+```sh
+git worktree add --track -b review ../review origin/review
+```
+
+Without `-b`, `git worktree add ../review origin/review` works as well, but leaves you with a detached HEAD.
+
+## Fix the error
+
+Paste what git printed. The box writes a fix with your own names in it.
+
+<WorktreeError />
+
+| Message | Reason |
+| --- | --- |
+| `already used by worktree at` | The branch is open in another folder |
+| `invalid reference` | No branch, tag or commit has this name |
+| `a branch named … already exists` | You used `-b` for a branch you have |
+| `… already exists` | The folder is there and is not empty |
+| `missing but already registered` | The folder was deleted without git |
+
+`--force` gets past the first one and puts one branch in two folders. A commit in one then moves the branch under the other, where your files look changed although you did nothing. A new branch is almost always the better way out.
+
+## What the new folder does not have
+
+You get the files that git tracks and nothing else. `node_modules`, build output and `.env` are missing, so install and copy before you start:
+
+```sh
+cp .env ../app-login/
+cd ../app-login && npm ci
+```
+
+Check the result with `git worktree list`:
 
 ```txt
 /home/me/code/app          72c48cd [main]
-/home/me/code/app-login    72c48cd [feature/login]
-/home/me/code/app-hotfix   72c48cd [hotfix/crash]
+/home/me/code/app-login    72c48cd [fix-login]
 ```
 
-In `git branch`, branches checked out in another worktree are marked with `+`.
-
-The new folder has a `.git` file instead of a `.git` directory. It points back to the main repository:
-
-```txt
-gitdir: /home/me/code/app/.git/worktrees/app-login
-```
-
-All objects, branches and remotes live in the main repository. A commit in one worktree is visible from every other one at once.
-
-## What a new worktree does not have
-
-A worktree is a fresh checkout of tracked files. Anything gitignored is missing: `node_modules`, build output, `.env` files. Install dependencies and copy local config into each new worktree before you run anything there.
+When the work is merged, run `git worktree remove ../app-login`. Deleting the folder by hand leaves a record behind, and [git worktree remove](/blog/git-worktree-remove) shows how to clear it.
 
 ## Where claudegrid puts them
 
