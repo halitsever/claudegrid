@@ -8,6 +8,10 @@ faq:
     a: "Press Ctrl-b then PageUp, or Ctrl-b [ to enter copy mode and then use PageUp and the arrow keys. Press q to leave copy mode."
   - q: "Why does my mouse wheel not scroll in tmux?"
     a: "Before tmux 3.8 the mouse is off by default. Add set -g mouse on to ~/.tmux.conf and reload it. In 3.8 and newer it is on unless your config turns it off. Check with tmux show -g mouse."
+  - q: "Why does the wheel show old commands instead of scrolling?"
+    a: "The mouse is off in tmux, so the terminal sends arrow keys for the wheel and the shell steps through its history. Run tmux set -g mouse on."
+  - q: "How do I scroll in tmux over SSH, inside another tmux?"
+    a: "Press Ctrl-b twice, then PageUp. The first Ctrl-b belongs to the outer tmux, the second one reaches the inner tmux."
   - q: "How do I exit scroll mode in tmux?"
     a: "Press q. In the default emacs key mode Escape works too. Scrolling all the way back to the bottom with the mouse also leaves copy mode when it was entered by the wheel."
   - q: "Why can I not scroll back very far in tmux?"
@@ -16,7 +20,7 @@ faq:
 
 # Scroll up in tmux, with keys or the mouse
 
-<p class="post-meta">Halit Sever · 28 November 2026 · updated 28 December 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026 · updated 2 January 2027</p>
 
 Press `Ctrl-b`, let go, then press `PageUp`. Keep pressing `PageUp` to go further back and `q` to return. On a Mac laptop, `PageUp` is `Fn` and the up arrow. If your terminal scrolls its own window instead, press `Ctrl-b [` and use the arrow keys. In tmux 3.8 or newer the mouse wheel works too.
 
@@ -27,6 +31,12 @@ Click the box, then scroll with the keys or the wheel. The buttons do the same.
 <TmuxPractice scroll />
 
 It runs in your browser. We compared its scrolling with a real tmux 3.8a on random keys.
+
+## Mouse wheel not scrolling in tmux?
+
+Pick what you see. You get the reason and the commands for your version.
+
+<TmuxWheel />
 
 ## Why the scrollbar doesn't work
 
@@ -39,6 +49,8 @@ Inside tmux, your terminal's own scrollbar shows tmux's screen, not the program'
 | `Ctrl-b PageUp` | enter copy mode and scroll up one page |
 | `Ctrl-b [` | enter copy mode without moving |
 | `PageUp` / `PageDown` | scroll a page, once in copy mode |
+| `Alt` + up / down arrow | scroll half a page |
+| `Ctrl` + up / down arrow | scroll one line |
 | arrow keys | move the cursor; the view follows at the edges |
 | `q` | leave copy mode and go back to the bottom |
 
