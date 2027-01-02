@@ -14,6 +14,7 @@ import GitUndo from "./components/GitUndo.vue";
 import GitSquash from "./components/GitSquash.vue";
 import GitTag from "./components/GitTag.vue";
 import GitBranchDelete from "./components/GitBranchDelete.vue";
+import GitCheckoutFile from "./components/GitCheckoutFile.vue";
 import GitRevert from "./components/GitRevert.vue";
 import Caffeinate from "./components/Caffeinate.vue";
 import TmuxScreen from "./components/TmuxScreen.vue";
@@ -42,6 +43,7 @@ export default {
     app.component("GitSquash", GitSquash);
     app.component("GitTag", GitTag);
     app.component("GitBranchDelete", GitBranchDelete);
+    app.component("GitCheckoutFile", GitCheckoutFile);
     app.component("GitRevert", GitRevert);
     app.component("Caffeinate", Caffeinate);
     app.component("TmuxScreen", TmuxScreen);

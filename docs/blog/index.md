@@ -38,6 +38,10 @@ Notes on the tools under [claudegrid](/): tmux, git worktrees and the terminals 
     <p>Why git refuses, how to clean up branches that are gone on GitHub, and how to get one back.</p>
   </li>
   <li>
+    <a href="./git-checkout-file-from-another-branch">git checkout: one file from another branch</a>
+    <p>One file, a folder or only some changes, without leaving your branch, and what gets overwritten.</p>
+  </li>
+  <li>
     <a href="./git-checkout-tag">git checkout a tag, push it, move it or delete it</a>
     <p>What a detached HEAD means, why a deleted tag comes back, and how to find the newest version.</p>
   </li>
