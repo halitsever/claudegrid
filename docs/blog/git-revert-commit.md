@@ -129,6 +129,7 @@ Sources: git's pages on [revert](https://git-scm.com/docs/git-revert), [restore]
 
 ## Related
 
+- [git checkout: one file from another branch](/blog/git-checkout-file-from-another-branch)
 - [Undo the last git commit, add, merge or rebase](/blog/git-undo-last-commit)
 - [Squash git commits into one](/blog/git-squash-commits)
 - [git worktree add](/blog/git-worktree-add): look at an old commit in its own folder

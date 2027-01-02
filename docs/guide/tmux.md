@@ -1,20 +1,83 @@
 ---
-title: Run Claude Code in tmux
-description: "Run several Claude Code agents in one tmux window with claudegrid: an even grid, a task and git worktree per pane, and sessions you can reattach over SSH."
+title: "Claude Code in tmux: Setup, Shift+Enter, Many Agents"
+titleTemplate: false
+description: "Keep Claude Code running in tmux after you disconnect. The four settings that fix Shift+Enter and notifications, and how to run several agents side by side."
+faq:
+  - q: "Why does Shift+Enter send my prompt in tmux?"
+    a: "tmux doesn't pass the key on by default. Add set -s extended-keys on and set -as terminal-features 'xterm*:extkeys' to ~/.tmux.conf, detach, attach again and restart Claude Code. Ctrl+J makes a new line without any setting."
+  - q: "Why does Ctrl+B do nothing in Claude Code inside tmux?"
+    a: "tmux uses Ctrl+B for its own commands. Press it twice, and the second one reaches Claude Code and moves the running command to the background."
+  - q: "Does Claude Code keep running when I close the terminal?"
+    a: "In tmux, yes. The session goes on after you detach, close the window or lose the SSH connection. A restart of the computer ends it, and sleep pauses it."
+  - q: "What does claude --tmux do?"
+    a: "It works together with --worktree: claude -w my-feature --tmux makes a git worktree and opens it in its own tmux session. In iTerm2 it uses iTerm2's own panes, unless you write --tmux=classic."
 ---
 
-# Running a grid of Claude Code agents in tmux
+# Running Claude Code in tmux
 
-tmux is the backend that works everywhere: in any terminal on Linux or macOS, on a server over SSH, and inside iTerm2 or kitty when you want an exact grid. claudegrid builds the tmux layout for you, starts `claude` in every pane and hands each pane its own prompt, model and branch.
+In tmux, Claude Code keeps working after you close the terminal or lose the SSH connection. Start it in a session with a name:
 
-You need tmux 3.1 or newer. `claudegrid doctor` shows the version it found.
+```sh
+cd ~/projects/my-app
+tmux new -A -s claude
+claude
+```
+
+Press `Ctrl-b`, then `d` to leave. Claude goes on. The same `tmux new -A -s claude` brings you back.
+
+If tmux is missing:
 
 ```sh
 sudo apt install tmux     # Debian, Ubuntu
 brew install tmux         # macOS
 ```
 
-## Start a grid in tmux
+## Settings to add first
+
+Without them, Shift+Enter sends your prompt instead of starting a new line, and notifications don't reach your terminal. Put this in `~/.tmux.conf`:
+
+```sh
+set -g allow-passthrough on
+set -g focus-events on
+set -s extended-keys on
+set -as terminal-features 'xterm*:extkeys'
+set -g mouse on
+```
+
+Load it, then detach, attach and restart Claude Code:
+
+```sh
+tmux source-file ~/.tmux.conf
+```
+
+The first four lines come from [Claude Code's own guide](https://code.claude.com/docs/en/terminal-config#configure-tmux). The last one lets you scroll with the mouse wheel. `allow-passthrough` needs tmux 3.3 or newer.
+
+| Problem | What to do |
+| --- | --- |
+| Shift+Enter sends the prompt | Lines 3 and 4 above, or press `Ctrl+J` |
+| `Ctrl+B` does nothing | Press it twice. tmux takes the first one |
+| Search in tmux finds nothing | `Ctrl+O`, then `[` puts the chat in the scrollback |
+| The screen flickers | Update tmux. Versions up to 3.6 cause more of it |
+
+If the wheel still does the wrong thing, see [scrolling in tmux](/blog/tmux-scroll-up).
+
+## Several agents at once
+
+There are three ways, depending on who hands out the work:
+
+| You want | Use |
+| --- | --- |
+| One more agent on its own branch | `claude -w my-feature --tmux` |
+| Claude to split up one task | [Agent teams](/blog/claude-code-agent-teams) |
+| Your own tasks side by side | claudegrid, below |
+
+claudegrid is our free tool. It builds the tmux layout, starts `claude` in every pane and gives each pane its own prompt, model and branch. It needs tmux 3.1 or newer.
+
+```sh
+npm install -g @halitsever/claudegrid
+```
+
+## Start a grid with claudegrid
 
 ```sh
 claudegrid -b tmux                                   # 2x2, four Claude Code panes
@@ -74,6 +137,10 @@ When `claude` exits, the pane drops to a shell so you can read the output. Pass 
 ```sh
 claudegrid -b tmux -l 2x1 --dry-run
 ```
+
+## FAQ
+
+<Faq />
 
 ## Related
 

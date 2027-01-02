@@ -147,6 +147,7 @@ Sources: git's pages on [tag](https://git-scm.com/docs/git-tag), [push](https://
 
 ## Related
 
+- [git checkout: one file from another branch](/blog/git-checkout-file-from-another-branch)
 - [Delete a git branch, here and on the server](/blog/git-delete-branch)
 - [git revert: take back a commit](/blog/git-revert-commit)
 - [git worktree add](/blog/git-worktree-add): open a tag in its own folder, next to your work
