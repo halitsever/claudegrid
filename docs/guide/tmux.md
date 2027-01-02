@@ -146,3 +146,4 @@ claudegrid -b tmux -l 2x1 --dry-run
 
 - [Terminals](./terminals) compares tmux with the other backends.
 - [Troubleshooting](./troubleshooting#tmux-3-0-is-too-old) covers a tmux that is too old.
+- [Claude Code terminal vs desktop app](https://www.halit.org/posts/claude-code-terminal-vs-desktop) compares the two on one Mac.
