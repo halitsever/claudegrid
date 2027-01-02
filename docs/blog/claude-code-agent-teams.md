@@ -143,3 +143,4 @@ tmux -L claude-swarm-12345 kill-session -t claude-swarm
 - [Claude Code worktrees](/claude-code-worktree): one branch per agent
 - [tmux split panes](/blog/tmux-split-panes): sizes and layouts for a team of four
 - [tmux detach](/blog/tmux-detach): leave a session running on a server
+- [What ultracode does in Claude Code](https://www.halit.org/posts/claude-code-ultracode): many agents from one prompt, and what it costs
